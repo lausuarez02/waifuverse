@@ -1,10 +1,17 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/8bit/button";
 import { haversineDistance, formatDistance } from "@/lib/geo";
 import { isCaptured } from "@/lib/store";
 import styles from "./page.module.css";
+
+// Dynamic import to avoid SSR issues with Leaflet
+const PixelMap = dynamic(() => import("@/components/PixelMap"), {
+  ssr: false,
+  loading: () => <div className={styles.mapLoading}>Loading Map...</div>,
+});
 
 interface Spawn {
   id: string;
@@ -13,6 +20,7 @@ interface Spawn {
   lng: number;
   radius: number;
   img: string;
+  capturedImg: string;
   rarity: string;
   emoji: string;
 }
@@ -23,6 +31,7 @@ export default function MapPage() {
   const [spawns, setSpawns] = useState<Spawn[]>([]);
   const [nearestSpawn, setNearestSpawn] = useState<{spawn: Spawn, distance: number} | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [showWaifuList, setShowWaifuList] = useState(false);
 
   // Fetch spawns
   useEffect(() => {
@@ -83,44 +92,41 @@ export default function MapPage() {
   }, [userLocation, spawns]);
 
   return (
-    <div className={styles.container}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Map</h1>
+    <div className={styles.fullscreenContainer}>
+      {/* Back button at top */}
+      <div className={styles.topBar}>
         <Button
           onClick={() => router.push('/game')}
           variant="ghost"
           size="sm"
+          className={styles.backButton}
         >
-          Back
+          ← BACK
         </Button>
       </div>
 
-      <div className={styles.mapContainer}>
-        {locationError && (
-          <div className={styles.error}>
-            <p>📍 Location Error</p>
-            <p className={styles.errorText}>{locationError}</p>
-            <p className={styles.hint}>Please enable location permissions</p>
-          </div>
-        )}
+      {/* Fullscreen Map */}
+      {locationError && (
+        <div className={styles.error}>
+          <p>📍 Location Error</p>
+          <p className={styles.errorText}>{locationError}</p>
+          <p className={styles.hint}>Please enable location permissions</p>
+        </div>
+      )}
 
-        {!userLocation && !locationError && (
-          <div className={styles.loading}>
-            <p>📍 Getting your location...</p>
-          </div>
-        )}
+      {!userLocation && !locationError && (
+        <div className={styles.loading}>
+          <p>📍 Getting your location...</p>
+        </div>
+      )}
 
-        {userLocation && (
-          <div className={styles.mapView}>
-            <div className={styles.locationInfo}>
-              <p className={styles.coords}>
-                📍 You: {userLocation.lat.toFixed(6)}, {userLocation.lng.toFixed(6)}
-              </p>
-            </div>
-
-            <div className={styles.spawnList}>
-              <h2 className={styles.spawnTitle}>Nearby Waifus</h2>
-              {spawns.map(spawn => {
+      {userLocation && (
+        <>
+          <div className={styles.fullscreenMapContainer}>
+            <PixelMap
+              center={[userLocation.lat, userLocation.lng]}
+              zoom={15}
+              markers={spawns.map(spawn => {
                 const distance = haversineDistance(
                   userLocation.lat,
                   userLocation.lng,
@@ -128,40 +134,88 @@ export default function MapPage() {
                   spawn.lng
                 );
                 const captured = isCaptured(spawn.id);
-                const inRange = distance <= spawn.radius;
-
-                return (
-                  <div
-                    key={spawn.id}
-                    className={`${styles.spawnCard} ${captured ? styles.captured : ''} ${inRange ? styles.inRange : ''}`}
-                  >
-                    <div className={styles.spawnEmoji}>{spawn.emoji}</div>
-                    <div className={styles.spawnInfo}>
-                      <h3 className={styles.spawnName}>{spawn.name}</h3>
-                      <p className={styles.spawnDistance}>
-                        {formatDistance(distance)} away
-                      </p>
-                      {captured && <span className={styles.capturedBadge}>Captured!</span>}
-                      {inRange && !captured && <span className={styles.rangeBadge}>In Range!</span>}
-                    </div>
-                  </div>
-                );
+                return {
+                  id: spawn.id,
+                  position: [spawn.lat, spawn.lng] as [number, number],
+                  spriteUrl: captured ? spawn.capturedImg : spawn.img,
+                  inRange: distance <= spawn.radius,
+                  captured,
+                };
               })}
-            </div>
+              className={styles.pixelMap}
+            />
+          </div>
+
+          {/* Bottom Controls */}
+          <div className={styles.bottomControls}>
+            <Button
+              onClick={() => setShowWaifuList(!showWaifuList)}
+              variant="secondary"
+              size="lg"
+              className={styles.controlButton}
+            >
+              📋 WAIFUS ({spawns.length})
+            </Button>
 
             {nearestSpawn && nearestSpawn.distance <= nearestSpawn.spawn.radius && (
-              <div className={styles.huntButton}>
-                <Button
-                  onClick={() => router.push('/game/charm/hunt')}
-                  size="lg"
-                >
-                  🎯 Start Hunting
-                </Button>
-              </div>
+              <Button
+                onClick={() => router.push('/game/charm/hunt')}
+                size="lg"
+                className={styles.controlButton}
+              >
+                💖 START CHARMING
+              </Button>
             )}
           </div>
-        )}
-      </div>
+
+          {/* Sliding Waifu List */}
+          {showWaifuList && (
+            <div className={styles.waifuListOverlay}>
+              <div className={styles.waifuListPanel}>
+                <div className={styles.listHeader}>
+                  <h2 className={styles.listTitle}>✧ NEARBY WAIFUS ✧</h2>
+                  <button
+                    className={styles.closeButton}
+                    onClick={() => setShowWaifuList(false)}
+                  >
+                    ✕
+                  </button>
+                </div>
+                <div className={styles.waifuListContent}>
+                  {spawns.map(spawn => {
+                    const distance = haversineDistance(
+                      userLocation.lat,
+                      userLocation.lng,
+                      spawn.lat,
+                      spawn.lng
+                    );
+                    const captured = isCaptured(spawn.id);
+                    const inRange = distance <= spawn.radius;
+
+                    return (
+                      <div
+                        key={spawn.id}
+                        className={`${styles.waifuListItem} ${captured ? styles.itemCaptured : ''} ${inRange ? styles.itemInRange : ''}`}
+                      >
+                        <div className={styles.itemEmoji}>{spawn.emoji}</div>
+                        <div className={styles.itemInfo}>
+                          <div className={styles.itemName}>{spawn.name}</div>
+                          <div className={styles.itemRarity}>{spawn.rarity}</div>
+                        </div>
+                        <div className={styles.itemDistance}>
+                          {formatDistance(distance)}
+                        </div>
+                        {captured && <div className={styles.itemBadge}>CAPTURED</div>}
+                        {inRange && !captured && <div className={styles.itemBadgeGreen}>IN RANGE</div>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }

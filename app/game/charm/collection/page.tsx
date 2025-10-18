@@ -2,7 +2,9 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/8bit/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/8bit/card";
 import { getCaptured, type CapturedWaifu } from "@/lib/store";
+import AnimatedSprite from "@/components/AnimatedSprite";
 import styles from "./page.module.css";
 
 export default function CollectionPage() {
@@ -47,13 +49,29 @@ export default function CollectionPage() {
         ) : (
           <div className={styles.grid}>
             {captured.map((waifu) => (
-              <div key={waifu.id} className={styles.card}>
-                <div className={styles.cardEmoji}>{waifu.emoji}</div>
-                <h3 className={styles.cardName}>{waifu.name}</h3>
-                <p className={styles.cardDate}>
-                  {new Date(waifu.capturedAt).toLocaleDateString()}
-                </p>
-              </div>
+              <Card key={waifu.id} className={styles.card}>
+                <CardHeader>
+                  <CardTitle>{waifu.name}</CardTitle>
+                  <CardDescription>{waifu.emoji} Captured Waifu</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className={styles.cardSprite}>
+                    <AnimatedSprite
+                      src={waifu.capturedImg}
+                      frameWidth={240}
+                      frameHeight={240}
+                      totalFrames={5}
+                      framesPerRow={5}
+                      fps={8}
+                    />
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <p className={styles.cardDate}>
+                    {new Date(waifu.capturedAt).toLocaleDateString()}
+                  </p>
+                </CardFooter>
+              </Card>
             ))}
           </div>
         )}

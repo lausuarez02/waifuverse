@@ -5,6 +5,7 @@ export interface CapturedWaifu {
   name: string;
   capturedAt: number;
   emoji: string;
+  capturedImg: string;
 }
 
 // Get all captured waifus
@@ -27,7 +28,7 @@ export function isCaptured(id: string): boolean {
 }
 
 // Capture a waifu
-export function captureWaifu(id: string, name: string, emoji: string): void {
+export function captureWaifu(id: string, name: string, emoji: string, capturedImg: string): void {
   const captured = getCaptured();
 
   if (!isCaptured(id)) {
@@ -35,6 +36,7 @@ export function captureWaifu(id: string, name: string, emoji: string): void {
       id,
       name,
       emoji,
+      capturedImg,
       capturedAt: Date.now()
     });
     localStorage.setItem(CAPTURED_KEY, JSON.stringify(captured));

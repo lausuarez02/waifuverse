@@ -15,6 +15,7 @@ interface Spawn {
   lng: number;
   radius: number;
   img: string;
+  capturedImg: string;
   rarity: string;
   emoji: string;
 }
@@ -108,7 +109,7 @@ export default function HuntPage() {
 
     // Wait for collar animation to complete
     setTimeout(() => {
-      captureWaifu(spawn.id, spawn.name, spawn.emoji);
+      captureWaifu(spawn.id, spawn.name, spawn.emoji, spawn.capturedImg);
 
       // Navigate after showing captured message
       setTimeout(() => {

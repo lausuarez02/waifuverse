@@ -13,20 +13,29 @@ export default function GameDashboard() {
 
         <div className={styles.buttonGrid}>
           <Button
-            onClick={() => router.push('/game/charm')}
+            onClick={() => router.push('/game/charm/hunt')}
             size="lg"
             className={styles.dashboardButton}
           >
-            CHARM
+            CHARM HUNT
           </Button>
 
           <Button
-            onClick={() => router.push('/game/waifus')}
+            onClick={() => router.push('/game/charm/map')}
             size="lg"
             variant="outline"
             className={styles.dashboardButton}
           >
-            WAIFUS
+            MAP
+          </Button>
+
+          <Button
+            onClick={() => router.push('/game/charm/collection')}
+            size="lg"
+            variant="outline"
+            className={styles.dashboardButton}
+          >
+            COLLECTION
           </Button>
         </div>
 

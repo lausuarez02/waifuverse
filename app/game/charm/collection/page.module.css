@@ -85,34 +85,28 @@
 }
 
 .card {
-  background: rgba(30, 30, 62, 0.8);
-  border: 3px solid #f15bb5;
-  padding: 1.5rem;
   text-align: center;
   transition: all 0.3s ease;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(241, 91, 181, 0.3);
+  transform: translateY(-5px) scale(1.02);
 }
 
-.cardEmoji {
-  font-size: 4rem;
-  margin-bottom: 1rem;
-}
-
-.cardName {
-  font-family: var(--font-press-start), monospace;
-  font-size: 1rem;
-  color: #fee2f8;
-  margin-bottom: 0.5rem;
+.cardSprite {
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cardDate {
   font-family: var(--font-press-start), monospace;
-  font-size: 0.6rem;
+  font-size: 0.5rem;
   color: #f15bb5;
+  width: 100%;
 }
 
 .footer {
