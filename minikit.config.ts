@@ -18,7 +18,7 @@ export const minikitConfig = {
     version: "1",
     name: "WaifuVerse",
     subtitle: "Your Waifu Adventure Game",
-    description: "Explore the WaifuVerse and collect unique characters",
+    description: "Explore the WaifuVerse",
     screenshotUrls: [`${ROOT_URL}/screenshot-portrait.png`],
     iconUrl: `${ROOT_URL}/blue-icon.png`,
     splashImageUrl: `${ROOT_URL}/blue-hero.png`,
@@ -29,7 +29,7 @@ export const minikitConfig = {
     tags: ["gaming", "nft", "collectibles", "web3"],
     heroImageUrl: `${ROOT_URL}/blue-hero.png`,
     tagline: "Collect and explore your waifus",
-    ogTitle: "WaifuVerse - Your Waifu Adventure",
+    ogTitle: "Your Waifu Adventure",
     ogDescription: "Explore the WaifuVerse and collect unique characters",
     ogImageUrl: `${ROOT_URL}/blue-hero.png`,
   }
