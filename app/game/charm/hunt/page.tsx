@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/8bit/button";
 import { formatDistance } from "@/lib/geo";
 import { captureWaifu, isCaptured } from "@/lib/store";
 import { useCompassAR } from "@/lib/useCompassAR";
+import AnimatedSprite from "@/components/AnimatedSprite";
 import styles from "./page.module.css";
 
 interface Spawn {
@@ -22,7 +23,6 @@ export default function HuntPage() {
   const router = useRouter();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [spawn, setSpawn] = useState<Spawn | null>(null);
-  const [cameraReady, setCameraReady] = useState(false);
   const [capturing, setCapturing] = useState(false);
   const [permissionRequested, setPermissionRequested] = useState(false);
 
@@ -59,7 +59,7 @@ export default function HuntPage() {
               height: { ideal: 1080 }
             }
           });
-        } catch (e) {
+        } catch {
           // Fallback to any camera (desktop/laptop)
           console.log('Rear camera not available, using default camera');
           stream = await navigator.mediaDevices.getUserMedia({
@@ -71,10 +71,10 @@ export default function HuntPage() {
         }
 
         if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          videoRef.current.onloadedmetadata = () => {
-            videoRef.current?.play().then(() => {
-              setCameraReady(true);
+          const video = videoRef.current;
+          video.srcObject = stream;
+          video.onloadedmetadata = () => {
+            video.play().then(() => {
               console.log('Camera started successfully');
             });
           };
@@ -85,11 +85,12 @@ export default function HuntPage() {
       }
     }
 
+    const video = videoRef.current;
     startCamera();
 
     return () => {
-      if (videoRef.current?.srcObject) {
-        const stream = videoRef.current.srcObject as MediaStream;
+      if (video?.srcObject) {
+        const stream = video.srcObject as MediaStream;
         stream.getTracks().forEach(track => track.stop());
       }
     };
@@ -105,13 +106,15 @@ export default function HuntPage() {
 
     setCapturing(true);
 
+    // Wait for collar animation to complete
     setTimeout(() => {
       captureWaifu(spawn.id, spawn.name, spawn.emoji);
 
+      // Navigate after showing captured message
       setTimeout(() => {
         router.push('/game/charm/collection');
-      }, 1000);
-    }, 500);
+      }, 2000);
+    }, 1500);
   }
 
   if (!spawn) {
@@ -184,13 +187,19 @@ export default function HuntPage() {
             </div>
           )}
 
-          {/* Sprite (only visible when in FOV AND within 20m distance) */}
-          {permissionRequested && ar.visible && ar.distance <= 20 && (
-            <img
+          {/* Sprite (only visible when in FOV AND within distance) */}
+          {permissionRequested && ar.visible && ar.distance <= 7000 && ( // 7km for testing, change to 20 for production
+            <AnimatedSprite
               src={spawn.img}
-              alt={spawn.name}
+              frameWidth={240}
+              frameHeight={240}
+              totalFrames={5} // First row has 5 frames
+              framesPerRow={5}
+              row={0} // Use first row for idle animation
+              fps={8} // 8 frames per second
               className={styles.sprite}
               style={{
+                position: 'absolute',
                 left: ar.screen.x !== null ? `${ar.screen.x}px` : '50%',
                 top: ar.screen.y !== null ? `${ar.screen.y}px` : '50%',
                 transform: `translate(-50%, -100%) scale(${ar.screen.scale})`,
@@ -198,7 +207,44 @@ export default function HuntPage() {
             />
           )}
 
-          {capturing && <div className={styles.captureFlash} />}
+          {/* Capture animations */}
+          {capturing && (
+            <>
+              {/* Flying collar animation */}
+              <img
+                src="/collar.png"
+                alt="Capturing"
+                className={styles.flyingCollar}
+                style={{
+                  left: ar.screen.x !== null ? `${ar.screen.x}px` : '50%',
+                  top: ar.screen.y !== null ? `${ar.screen.y}px` : '50%',
+                }}
+              />
+
+              {/* Fireworks effect */}
+              <div
+                className={styles.fireworks}
+                style={{
+                  left: ar.screen.x !== null ? `${ar.screen.x}px` : '50%',
+                  top: ar.screen.y !== null ? `${ar.screen.y}px` : '50%',
+                }}
+              >
+                <div className={styles.firework}></div>
+                <div className={styles.firework}></div>
+                <div className={styles.firework}></div>
+                <div className={styles.firework}></div>
+              </div>
+
+              {/* Flash effect */}
+              <div className={styles.captureFlash} />
+
+              {/* Captured text */}
+              <div className={styles.capturedText}>
+                <p className={styles.capturedEmoji}>{spawn.emoji}</p>
+                <p className={styles.capturedMessage}>Captured!</p>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Bottom info */}
@@ -211,16 +257,15 @@ export default function HuntPage() {
           )}
         </div>
 
-        {/* Capture button */}
-        {permissionRequested && (
+        {/* Capture collar */}
+        {permissionRequested && canSee && !capturing && (
           <div className={styles.captureButton}>
-            <Button
+            <img
+              src="/collar.png"
+              alt="Capture"
+              className={styles.collarButton}
               onClick={handleCapture}
-              size="lg"
-              disabled={!canSee || capturing}
-            >
-              {capturing ? '✨ Capturing...' : canSee ? '🎯 Capture' : ar.inRadius ? 'Point at it' : 'Get closer'}
-            </Button>
+            />
           </div>
         )}
       </div>

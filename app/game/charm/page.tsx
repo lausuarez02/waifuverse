@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/8bit/button";
 import styles from "./page.module.css";
@@ -26,7 +26,9 @@ export default function CharmPage() {
     console.log('startAR called');
     try {
       // Request device orientation permission for gyroscope
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       if (typeof (DeviceOrientationEvent as any).requestPermission === 'function') {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const permission = await (DeviceOrientationEvent as any).requestPermission();
         if (permission !== 'granted') {
           setCameraError('Device orientation permission denied');
@@ -117,7 +119,6 @@ export default function CharmPage() {
   // Debug logging
   useEffect(() => {
     console.log('isARMode:', isARMode);
-    console.log('videoRef.current:', videoRef.current);
   }, [isARMode]);
 
   return (
@@ -166,6 +167,10 @@ export default function CharmPage() {
 
               if (!position || isCharmed) return null;
 
+              const dx = waifu.x - playerPosition.x;
+              const dy = waifu.y - playerPosition.y;
+              const distance = Math.sqrt(dx * dx + dy * dy);
+
               return (
                 <div
                   key={waifu.id}
@@ -175,7 +180,7 @@ export default function CharmPage() {
                 >
                   <div className={styles.waifuEmoji}>{waifu.emoji}</div>
                   <div className={styles.waifuName}>{waifu.name}</div>
-                  <div className={styles.waifuDistance}>{waifu.distance}m</div>
+                  <div className={styles.waifuDistance}>{Math.round(distance)}px</div>
                 </div>
               );
             })}
@@ -189,7 +194,7 @@ export default function CharmPage() {
             {/* Compass */}
             <div className={styles.compass}>
               <div className={styles.compassArrow} style={{
-                transform: `rotate(${deviceOrientation.alpha}deg)`
+                transform: `rotate(${cameraRotation}deg)`
               }}>
                 ↑
               </div>

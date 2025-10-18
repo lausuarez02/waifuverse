@@ -1,22 +1,8 @@
 "use client";
-import { useState, useEffect } from "react";
-import { useQuickAuth,useMiniKit } from "@coinbase/onchainkit/minikit";
 import { useRouter } from "next/navigation";
-import { minikitConfig } from "../minikit.config";
 import { Button } from "@/components/ui/8bit/button";
 
 import styles from "./page.module.css";
-
-
-interface AuthResponse {
-  success: boolean;
-  user?: {
-    fid: number; // FID is the unique identifier for the user
-    issuedAt?: number;
-    expiresAt?: number;
-  };
-  message?: string; // Error messages come as 'message' not 'error'
-}
 
 
 export default function Home() {

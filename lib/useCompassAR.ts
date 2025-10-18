@@ -23,7 +23,9 @@ export function useCompassAR(spawn: Spawn | null, fov = 65) {
   // COMPASS (ask on user tap)
   async function requestOrientationPermission() {
     // iOS requires gesture + explicit permission call
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (typeof (DeviceOrientationEvent as any)?.requestPermission === "function") {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const res = await (DeviceOrientationEvent as any).requestPermission();
       if (res !== "granted") return false;
     }

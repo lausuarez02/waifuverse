@@ -9,7 +9,7 @@ const spawns = [
     lat: -34.6037,
     lng: -58.3816,
     radius: 50000, // 50km radius for testing
-    img: "/waifu.jpeg",
+    img: "/waifus_00.png",
     rarity: "common",
     emoji: "🌸"
   },
@@ -19,7 +19,7 @@ const spawns = [
     lat: -34.6037,
     lng: -58.3816,
     radius: 50000, // 50km radius for testing
-    img: "/waifu.jpeg",
+    img: "/waifus_00.png",
     rarity: "rare",
     emoji: "🌙"
   },
@@ -29,7 +29,7 @@ const spawns = [
     lat: -34.6037,
     lng: -58.3816,
     radius: 50000, // 50km radius for testing
-    img: "/waifu.jpeg",
+    img: "/waifus_00.png",
     rarity: "epic",
     emoji: "❄️"
   },
@@ -39,7 +39,7 @@ const spawns = [
     lat: -34.6037,
     lng: -58.3816,
     radius: 50000, // 50km radius for testing
-    img: "/waifu.jpeg",
+    img: "/waifus_00.png",
     rarity: "common",
     emoji: "🌺"
   }
