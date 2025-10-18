@@ -125,7 +125,7 @@ export default function MapPage() {
           <div className={styles.fullscreenMapContainer}>
             <PixelMap
               center={[userLocation.lat, userLocation.lng]}
-              zoom={15}
+              zoom={14}
               markers={spawns.map(spawn => {
                 const distance = haversineDistance(
                   userLocation.lat,

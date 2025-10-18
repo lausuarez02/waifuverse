@@ -9,19 +9,19 @@ const spawns = [
     lat: -34.6037,
     lng: -58.3816,
     radius: 50000, // 50km radius for testing
-    img: "/waifus/waifus00/waifus_00.png",
-    capturedImg: "/waifus/waifus00/waifus_00_captured.png",
+    img: "/waifus/waifu00/waifus_00.png",
+    capturedImg: "/waifus/waifu00/waifus_00_captured.png",
     rarity: "common",
     emoji: "🌸"
   },
   {
     id: "w2",
     name: "Luna",
-    lat: -34.6037,
-    lng: -58.3816,
+    lat: -40.158595,
+    lng: -71.352592,
     radius: 50000, // 50km radius for testing
-    img: "/waifus/waifus00/waifus_00.png",
-    capturedImg: "/waifus/waifus00/waifus_00_captured.png",
+    img: "/waifus/waifu00/waifus_00.png",
+    capturedImg: "/waifus/waifu00/waifus_00_captured.png",
     rarity: "rare",
     emoji: "🌙"
   },
@@ -31,8 +31,8 @@ const spawns = [
     lat: -34.6037,
     lng: -58.3816,
     radius: 50000, // 50km radius for testing
-    img: "/waifus/waifus00/waifus_00.png",
-    capturedImg: "/waifus/waifus00/waifus_00_captured.png",
+    img: "/waifus/waifu00/waifus_00.png",
+    capturedImg: "/waifus/waifu00/waifus_00_captured.png",
     rarity: "epic",
     emoji: "❄️"
   },
@@ -42,8 +42,8 @@ const spawns = [
     lat: -34.6037,
     lng: -58.3816,
     radius: 50000, // 50km radius for testing
-    img: "/waifus/waifus00/waifus_00.png",
-    capturedImg: "/waifus/waifus00/waifus_00_captured.png",
+    img: "/waifus/waifu00/waifus_00.png",
+    capturedImg: "/waifus/waifu00/waifus_00_captured.png",
     rarity: "common",
     emoji: "🌺"
   }

@@ -8,10 +8,11 @@ const ROOT_URL =
  * @see {@link https://miniapps.farcaster.xyz/docs/guides/publishing}
  */
 export const minikitConfig = {
-  accountAssociation: {
-    header: "",
-    payload: "",
-    signature: ""
+  
+    "accountAssociation": {
+      "header": "eyJmaWQiOjgzMjc4MCwidHlwZSI6ImN1c3RvZHkiLCJrZXkiOiIweEUwYzIyMDRkOGFFNzZCNzc1YjE0QzVkNEMwNzNkMTZDNWI5QTAyOGUifQ",
+      "payload": "eyJkb21haW4iOiJkNGIzYmQ5NDMzZjYubmdyb2suYXBwIn0",
+      "signature": "MHg1ZTY4ZDBiYTQ4NGQ4ZTE0NjI2NWU1YWJhZTE4Y2I0MDU4MGEwZTBlNjY4NTU3MzVkYTdiOTNjMGEyNTkyMDE5MWIwZWRlYmM2MmYxMDUwOWFhZGE4ZGMxMGZiOTU3MWQwZDc0ZmI3OTczNzYzNjg2YTlkMmY5MDZlZTFlZGYzZDFj"
   },
   miniapp: {
     version: "1",
@@ -31,6 +32,7 @@ export const minikitConfig = {
     ogTitle: "WaifuVerse - Your Waifu Adventure",
     ogDescription: "Explore the WaifuVerse and collect unique characters",
     ogImageUrl: `${ROOT_URL}/blue-hero.png`,
-  },
+  }
+
 } as const;
 
