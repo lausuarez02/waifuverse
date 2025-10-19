@@ -8,12 +8,11 @@ const ROOT_URL =
  * @see {@link https://miniapps.farcaster.xyz/docs/guides/publishing}
  */
 export const minikitConfig = {
-  
     "accountAssociation": {
       "header": "eyJmaWQiOjgzMjc4MCwidHlwZSI6ImN1c3RvZHkiLCJrZXkiOiIweEUwYzIyMDRkOGFFNzZCNzc1YjE0QzVkNEMwNzNkMTZDNWI5QTAyOGUifQ",
-      "payload": "eyJkb21haW4iOiJkNGIzYmQ5NDMzZjYubmdyb2suYXBwIn0",
-      "signature": "MHg1ZTY4ZDBiYTQ4NGQ4ZTE0NjI2NWU1YWJhZTE4Y2I0MDU4MGEwZTBlNjY4NTU3MzVkYTdiOTNjMGEyNTkyMDE5MWIwZWRlYmM2MmYxMDUwOWFhZGE4ZGMxMGZiOTU3MWQwZDc0ZmI3OTczNzYzNjg2YTlkMmY5MDZlZTFlZGYzZDFj"
-  },
+      "payload": "eyJkb21haW4iOiJ3YWlmdXZlcnNlLmZ1biJ9",
+      "signature": "G7170rKYIXVGdLIo4htlEG3Dc4kjGhuYTyRrjc2dQj505UDtid+qE6DmQHCl6pXrnWKFL+Gt8GYe1+usCLlBDxs="
+    },
   miniapp: {
     version: "1",
     name: "WaifuVerse",
