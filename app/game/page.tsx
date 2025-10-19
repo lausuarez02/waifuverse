@@ -1,15 +1,125 @@
 "use client";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { sdk } from "@farcaster/miniapp-sdk";
 import { Button } from "@/components/ui/8bit/button";
+import { WalletStatus } from "@/components/WalletStatus";
 import styles from "./page.module.css";
+
+interface UserData {
+  fid: number;
+  issuedAt: number;
+  expiresAt: number;
+}
 
 export default function GameDashboard() {
   const router = useRouter();
+  const [token, setToken] = useState<string | null>(null);
+  const [userData, setUserData] = useState<UserData | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Check for existing token on mount
+  useEffect(() => {
+    const savedToken = localStorage.getItem('fc_auth_token');
+    if (savedToken) {
+      setToken(savedToken);
+      verifyToken(savedToken);
+    }
+  }, []);
+
+  async function verifyToken(authToken: string) {
+    try {
+      const response = await sdk.quickAuth.fetch(`${window.location.origin}/api/auth`, {
+        headers: { "Authorization": `Bearer ${authToken}` }
+      });
+
+      const data = await response.json();
+
+      if (data.success && data.user) {
+        setUserData(data.user);
+      } else {
+        // Token invalid, clear it
+        signOut();
+      }
+    } catch (err) {
+      console.error("Token verification failed:", err);
+      signOut();
+    }
+  }
+
+  async function signIn() {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const { token: authToken } = await sdk.quickAuth.getToken();
+      setToken(authToken);
+      localStorage.setItem('fc_auth_token', authToken);
+
+      // Verify token and fetch user data
+      const response = await sdk.quickAuth.fetch(`${window.location.origin}/api/auth`, {
+        headers: { "Authorization": `Bearer ${authToken}` }
+      });
+
+      const data = await response.json();
+
+      if (data.success && data.user) {
+        setUserData(data.user);
+      } else {
+        throw new Error(data.message || 'Authentication failed');
+      }
+    } catch (err) {
+      console.error("Authentication failed:", err);
+      setError(err instanceof Error ? err.message : 'Authentication failed');
+      signOut();
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  function signOut() {
+    setToken(null);
+    setUserData(null);
+    localStorage.removeItem('fc_auth_token');
+  }
+
+  // Show sign-in screen if not authenticated
+  if (!token) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.content}>
+          <h1 className={styles.title}>WAIFUVERSE</h1>
+          <p className={styles.subtitle}>Sign in to start your adventure</p>
+
+          {error && (
+            <div className={styles.error}>
+              <p>{error}</p>
+            </div>
+          )}
+
+          <Button
+            onClick={signIn}
+            size="lg"
+            disabled={isLoading}
+            className={styles.signInButton}
+          >
+            {isLoading ? 'SIGNING IN...' : 'SIGN IN WITH FARCASTER'}
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.container}>
+      <WalletStatus />
       <div className={styles.content}>
-        <h1 className={styles.title}>Game Dashboard</h1>
+        <div className={styles.userInfo}>
+          <h1 className={styles.title}>Game Dashboard</h1>
+          {userData && (
+            <p className={styles.fid}>FID: {userData.fid}</p>
+          )}
+        </div>
 
         <div className={styles.buttonGrid}>
           <Button
@@ -37,15 +147,26 @@ export default function GameDashboard() {
           >
             COLLECTION
           </Button>
+
+          <Button
+            onClick={() => router.push('/game/waifu-showcase')}
+            size="lg"
+            variant="outline"
+            className={styles.dashboardButton}
+          >
+            WAIFU SHOWCASE
+          </Button>
         </div>
 
-        <Button
-          onClick={() => router.push('/')}
-          variant="ghost"
-          className="mt-8"
-        >
-          Back to Menu
-        </Button>
+        <div className={styles.bottomActions}>
+          <Button
+            onClick={signOut}
+            variant="ghost"
+            className="mt-8"
+          >
+            Sign Out
+          </Button>
+        </div>
       </div>
     </div>
   );
