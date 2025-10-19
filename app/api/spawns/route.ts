@@ -39,8 +39,8 @@ const spawns = [
   {
     id: "w4",
     name: "Hana",
-    lat: -34.6037,
-    lng: -58.3816,
+    lat: -34.842535,
+    lng: -58.282251,
     radius: 50000, // 50km radius for testing
     img: "/waifus/waifu00/waifus_00.png",
     capturedImg: "/waifus/waifu00/waifus_00_captured.png",
