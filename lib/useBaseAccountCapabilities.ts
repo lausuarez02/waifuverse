@@ -31,10 +31,12 @@ export function useBaseAccountCapabilities(): BaseAccountCapabilities {
       }
 
       try {
-        const caps = await publicClient.request({
+        // Use type assertion to handle non-standard RPC method
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const caps = await (publicClient.request as any)({
           method: 'wallet_getCapabilities',
           params: [address],
-        } as any);
+        });
 
         // Base chain ID is 8453 (0x2105 in hex)
         const baseChainCaps = caps['0x2105'] || caps[chainId?.toString() || ''];

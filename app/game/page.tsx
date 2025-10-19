@@ -21,32 +21,32 @@ export default function GameDashboard() {
 
   // Check for existing token on mount
   useEffect(() => {
-    const savedToken = localStorage.getItem('fc_auth_token');
-    if (savedToken) {
-      setToken(savedToken);
-      verifyToken(savedToken);
-    }
-  }, []);
+    async function checkToken() {
+      const savedToken = localStorage.getItem('fc_auth_token');
+      if (savedToken) {
+        setToken(savedToken);
+        try {
+          const response = await sdk.quickAuth.fetch(`${window.location.origin}/api/auth`, {
+            headers: { "Authorization": `Bearer ${savedToken}` }
+          });
 
-  async function verifyToken(authToken: string) {
-    try {
-      const response = await sdk.quickAuth.fetch(`${window.location.origin}/api/auth`, {
-        headers: { "Authorization": `Bearer ${authToken}` }
-      });
+          const data = await response.json();
 
-      const data = await response.json();
-
-      if (data.success && data.user) {
-        setUserData(data.user);
-      } else {
-        // Token invalid, clear it
-        signOut();
+          if (data.success && data.user) {
+            setUserData(data.user);
+          } else {
+            // Token invalid, clear it
+            signOut();
+          }
+        } catch (err) {
+          console.error("Token verification failed:", err);
+          signOut();
+        }
       }
-    } catch (err) {
-      console.error("Token verification failed:", err);
-      signOut();
     }
-  }
+    checkToken();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function signIn() {
     setIsLoading(true);

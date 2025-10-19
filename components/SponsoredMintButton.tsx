@@ -1,12 +1,13 @@
 "use client";
 import { useState } from 'react';
 import { useAccount } from 'wagmi';
+import { Abi } from 'viem';
 import { useSponsoredTransactions } from '@/lib/useSponsoredTransactions';
 import { Button } from '@/components/ui/8bit/button';
 
 interface SponsoredMintButtonProps {
   contractAddress: `0x${string}`;
-  contractAbi: any[];
+  contractAbi: Abi;
   onSuccess?: (txHash: string) => void;
   onError?: (error: Error) => void;
 }
