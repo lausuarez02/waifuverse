@@ -18,43 +18,7 @@ interface PixelMapProps {
   className?: string;
 }
 
-// Random decorative objects that appear on the map (8-bit style)
-const DECORATIVE_OBJECTS = [
-  { symbol: "▲", color: "#2d5016", type: "tree" },
-  { symbol: "♠", color: "#228b22", type: "tree" },
-  { symbol: "♣", color: "#006400", type: "tree" },
-  { symbol: "■", color: "#8b4513", type: "building" },
-  { symbol: "▪", color: "#a0522d", type: "building" },
-  { symbol: "◆", color: "#696969", type: "rock" },
-  { symbol: "●", color: "#778899", type: "rock" },
-  { symbol: "★", color: "#ffd700", type: "sparkle" },
-  { symbol: "✦", color: "#ffff00", type: "sparkle" },
-  { symbol: "❀", color: "#ff1493", type: "flower" },
-  { symbol: "✿", color: "#ff69b4", type: "flower" },
-  { symbol: "❁", color: "#ff6347", type: "flower" },
-  { symbol: "◕", color: "#8b0000", type: "item" },
-];
-
-// Generate random decorative objects around the center
-function generateDecorativeObjects(center: [number, number], count: number = 30) {
-  const objects = [];
-  for (let i = 0; i < count; i++) {
-    // Random offset within ~500m radius
-    const latOffset = (Math.random() - 0.5) * 0.008;
-    const lngOffset = (Math.random() - 0.5) * 0.008;
-
-    const obj = DECORATIVE_OBJECTS[Math.floor(Math.random() * DECORATIVE_OBJECTS.length)];
-
-    objects.push({
-      id: `deco-${i}`,
-      position: [center[0] + latOffset, center[1] + lngOffset] as [number, number],
-      symbol: obj.symbol,
-      color: obj.color,
-      type: obj.type,
-    });
-  }
-  return objects;
-}
+// Removed decorative objects for performance optimization
 
 // Simplified waifu sprite icon - no animations for performance
 function createWaifuSpriteIcon(spriteUrl: string, inRange?: boolean, captured?: boolean) {
@@ -109,33 +73,7 @@ function createPlayerIcon() {
   });
 }
 
-// Decorative object icon (8-bit style symbols)
-function createDecoIcon(symbol: string, color: string) {
-  return L.divIcon({
-    html: `
-      <div style="
-        font-size: 1.8rem;
-        font-family: 'Courier New', monospace;
-        font-weight: bold;
-        color: ${color};
-        opacity: 0.7;
-        text-shadow:
-          -1px -1px 0 #000,
-          1px -1px 0 #000,
-          -1px 1px 0 #000,
-          1px 1px 0 #000;
-        pointer-events: none;
-        image-rendering: pixelated;
-        -webkit-font-smoothing: none;
-      ">
-        ${symbol}
-      </div>
-    `,
-    className: '',
-    iconSize: [24, 24],
-    iconAnchor: [12, 12],
-  });
-}
+// Removed createDecoIcon - not needed without decorative objects
 
 // Component to re-center map when center prop changes
 function RecenterMap({ center }: { center: [number, number] }) {
@@ -152,16 +90,8 @@ export default function PixelMap({
   markers = [],
   className = "",
 }: PixelMapProps) {
-  const [isLoading, setIsLoading] = React.useState(true);
-
   // Removed decorative objects to improve performance
-  // const decorativeObjects = generateDecorativeObjects(center, 40);
-
-  React.useEffect(() => {
-    // Simulate initial load
-    const timer = setTimeout(() => setIsLoading(false), 1000);
-    return () => clearTimeout(timer);
-  }, []);
+  // Removed isLoading state - not needed
 
   return (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
@@ -210,9 +140,6 @@ export default function PixelMap({
         style={{ width: "100%", height: "100%", minHeight: "600px" }}
         zoomControl={true}
         preferCanvas={true}
-        updateWhenIdle={true}
-        updateWhenZooming={false}
-        keepBuffer={2}
       >
         <RecenterMap center={center} />
 
