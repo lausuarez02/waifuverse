@@ -31,7 +31,9 @@ export const minikitConfig = {
     ogTitle: "Your Waifu Adventure",
     ogDescription: "Explore the WaifuVerse and collect unique characters",
     ogImageUrl: `${ROOT_URL}/blue-hero.png`,
+  },
+  "baseBuilder": {
+    "ownerAddress": "0x60d3285fa2937f7D0f6941f05E9F36ac0f773808"
   }
-
 } as const;
 
