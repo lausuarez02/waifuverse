@@ -212,6 +212,7 @@ export default function HuntPage() {
           {capturing && (
             <>
               {/* Flying collar animation */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/collar.png"
                 alt="Capturing"
@@ -261,6 +262,7 @@ export default function HuntPage() {
         {/* Capture collar */}
         {permissionRequested && canSee && !capturing && (
           <div className={styles.captureButton}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/collar.png"
               alt="Capture"

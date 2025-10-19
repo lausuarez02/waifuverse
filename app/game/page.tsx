@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { sdk } from "@farcaster/miniapp-sdk";
 import { Button } from "@/components/ui/8bit/button";
-import { WalletStatus } from "@/components/WalletStatus";
 import styles from "./page.module.css";
 
 interface UserData {
@@ -45,7 +44,6 @@ export default function GameDashboard() {
       }
     }
     checkToken();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function signIn() {
@@ -112,7 +110,8 @@ export default function GameDashboard() {
 
   return (
     <div className={styles.container}>
-      <WalletStatus />
+      {/* WalletStatus temporarily disabled - enable when wallet is connected */}
+      {/* <WalletStatus /> */}
       <div className={styles.content}>
         <div className={styles.userInfo}>
           <h1 className={styles.title}>Game Dashboard</h1>
