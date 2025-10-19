@@ -28,7 +28,7 @@ export const minikitConfig = {
     primaryCategory: "social",
     tags: ["gaming", "nft", "collectibles", "web3"],
     heroImageUrl: `${ROOT_URL}/blue-hero.png`,
-    tagline: "Collect and explore your waifus",
+    tagline: "Collect your waifus",
     ogTitle: "Your Waifu Adventure",
     ogDescription: "Explore the WaifuVerse and collect unique characters",
     ogImageUrl: `${ROOT_URL}/blue-hero.png`,
