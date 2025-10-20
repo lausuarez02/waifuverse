@@ -58,16 +58,32 @@ export default function GameDashboard() {
     setIsLoading(true);
     setError(null);
     try {
+      // Get the domain for JWT verification - must match backend
+      const domain = window.location.host;
+
+      console.log('Getting token for domain:', domain);
+
       const { token: authToken } = await sdk.quickAuth.getToken();
+
+      console.log('Received token:', {
+        tokenPreview: authToken.substring(0, 30) + '...',
+        currentDomain: domain,
+        origin: window.location.origin
+      });
+
       setToken(authToken);
       localStorage.setItem('fc_auth_token', authToken);
 
       // Verify token and fetch user data
+      console.log('Verifying token with backend at:', `${window.location.origin}/api/auth`);
+
       const response = await sdk.quickAuth.fetch(`${window.location.origin}/api/auth`, {
         headers: { "Authorization": `Bearer ${authToken}` }
       });
 
       const data = await response.json();
+
+      console.log('Backend response:', data);
 
       if (data.success && data.user) {
         setUserData(data.user);

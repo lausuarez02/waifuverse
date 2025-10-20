@@ -50,11 +50,25 @@ export async function GET(request: NextRequest) {
     const domain = getUrlHost(request);
     const token = authorization.split(" ")[1] as string;
 
+    // Decode JWT to inspect claims (without verification)
+    let decodedPayload = null;
+    try {
+      const parts = token.split('.');
+      if (parts.length === 3) {
+        const payload = Buffer.from(parts[1], 'base64url').toString('utf8');
+        decodedPayload = JSON.parse(payload);
+      }
+    } catch (e) {
+      console.warn('Failed to decode JWT for inspection:', e);
+    }
+
     console.log("Auth attempt:", {
       domain,
       tokenPreview: token.substring(0, 20) + "...",
       origin: request.headers.get("origin"),
       host: request.headers.get("host"),
+      decodedAud: decodedPayload?.aud,
+      decodedIss: decodedPayload?.iss,
     });
 
     // Now we verify the token. `domain` must match the domain of the request.
