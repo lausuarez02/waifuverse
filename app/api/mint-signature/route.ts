@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { ethers } from 'ethers';
 import { db } from '@/lib/supabase-db';
-import { Errors, createClient } from "@farcaster/quick-auth";
+import { createClient } from "@farcaster/quick-auth";
 
 const client = createClient();
 
@@ -30,7 +30,7 @@ async function getAuthenticatedFid(request: NextRequest): Promise<number | null>
       payload = await client.verifyJwt({ token, domain: `www.${domain}` });
     }
 
-    return parseInt(payload.sub);
+    return Number(payload.sub);
   } catch (e) {
     console.error('Auth failed:', e);
     return null;
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
 
     // 2. Verify this wallet belongs to this player
     const playerWallet = await db.getPlayerWallet(fid);
-    if (!playerWallet || playerWallet.walletAddress.toLowerCase() !== playerAddress.toLowerCase()) {
+    if (!playerWallet || playerWallet.wallet_address.toLowerCase() !== playerAddress.toLowerCase()) {
       return NextResponse.json(
         { error: 'Wallet does not belong to this player - please connect your wallet first' },
         { status: 403 }
@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
 
     // 4. Check if spawn is still active
     const now = new Date();
-    const spawnEnd = new Date(spawn.spawnEnd);
+    const spawnEnd = new Date(spawn.spawn_end);
     if (now > spawnEnd) {
       return NextResponse.json(
         { error: 'This waifu spawn has expired' },
@@ -94,7 +94,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 5. Check if supply is available
-    if (spawn.currentSupply >= spawn.maxSupply) {
+    if (spawn.current_supply >= spawn.max_supply) {
       return NextResponse.json(
         { error: 'All copies of this waifu have been minted' },
         { status: 400 }
@@ -143,9 +143,9 @@ export async function POST(request: NextRequest) {
     // 10. Store pending mint
     await db.savePendingMint({
       fid,
-      waifuId,
+      waifu_id: waifuId,
       signature,
-      createdAt: new Date().toISOString()
+      created_at: new Date().toISOString()
     });
 
     console.log('Mint signature generated:', {

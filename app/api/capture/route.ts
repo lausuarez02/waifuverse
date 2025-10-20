@@ -24,7 +24,7 @@ async function getAuthenticatedFid(request: NextRequest): Promise<number | null>
       payload = await client.verifyJwt({ token, domain: `www.${domain}` });
     }
 
-    return parseInt(payload.sub);
+    return Number(payload.sub);
   } catch (e) {
     console.error('Auth failed:', e);
     return null;
@@ -63,8 +63,8 @@ export async function POST(request: NextRequest) {
     // Save capture
     await db.saveCapture({
       fid,
-      waifuId,
-      capturedAt: new Date().toISOString()
+      waifu_id: waifuId,
+      captured_at: new Date().toISOString()
     });
 
     console.log('Capture saved:', { fid, waifuId });
@@ -98,8 +98,8 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       captures: captures.map(c => ({
-        waifuId: c.waifuId,
-        capturedAt: c.capturedAt
+        waifuId: c.waifu_id,
+        capturedAt: c.captured_at
       }))
     });
 

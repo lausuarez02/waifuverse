@@ -205,7 +205,7 @@ export const db = {
     }
 
     // Convert snake_case to camelCase
-    return (data || []).map((spawn: any) => ({
+    return (data || []).map((spawn) => ({
       ...spawn,
       capturedImg: spawn.captured_img
     }));
@@ -227,7 +227,7 @@ export const db = {
     }
 
     // Convert snake_case to camelCase and filter by supply
-    const spawns = (data || []).map((spawn: any) => ({
+    const spawns = (data || []).map((spawn) => ({
       ...spawn,
       capturedImg: spawn.captured_img
     }));

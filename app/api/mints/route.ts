@@ -24,7 +24,7 @@ async function getAuthenticatedFid(request: NextRequest): Promise<number | null>
       payload = await client.verifyJwt({ token, domain: `www.${domain}` });
     }
 
-    return parseInt(payload.sub);
+    return Number(payload.sub);
   } catch (e) {
     console.error('Auth failed:', e);
     return null;
@@ -46,10 +46,10 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       mints: mints.map(m => ({
-        waifuId: m.waifuId,
-        tokenId: m.tokenId,
-        txHash: m.txHash,
-        mintedAt: m.mintedAt
+        waifuId: m.waifu_id,
+        tokenId: m.token_id,
+        txHash: m.tx_hash,
+        mintedAt: m.minted_at
       }))
     });
 

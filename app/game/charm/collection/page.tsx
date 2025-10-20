@@ -38,7 +38,6 @@ export default function CollectionPage() {
   const router = useRouter();
   const [captured, setCaptured] = useState<CapturedWaifu[]>([]);
   const [minted, setMinted] = useState<Set<string>>(new Set());
-  const [minting, setMinting] = useState<string | null>(null);
 
   useEffect(() => {
     setCaptured(getCaptured());
@@ -64,8 +63,6 @@ export default function CollectionPage() {
   }, []);
 
   async function handleMint(waifuId: string, walletAddress: string) {
-    setMinting(waifuId);
-
     try {
       const token = localStorage.getItem('fc_auth_token');
       if (!token) {
@@ -100,8 +97,6 @@ export default function CollectionPage() {
     } catch (err) {
       console.error('Mint error:', err);
       alert('Failed to mint NFT');
-    } finally {
-      setMinting(null);
     }
   }
 
@@ -155,7 +150,6 @@ export default function CollectionPage() {
               const rarity = rarityMap[waifu.id] || 'common';
 
               const isMinted = minted.has(waifu.id);
-              const isMinting = minting === waifu.id;
 
               return (
                 <WaifuCard

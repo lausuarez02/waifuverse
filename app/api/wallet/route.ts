@@ -25,7 +25,7 @@ async function getAuthenticatedFid(request: NextRequest): Promise<number | null>
       payload = await client.verifyJwt({ token, domain: `www.${domain}` });
     }
 
-    return parseInt(payload.sub);
+    return Number(payload.sub);
   } catch (e) {
     console.error('Auth failed:', e);
     return null;
@@ -63,8 +63,8 @@ export async function POST(request: NextRequest) {
     // Save wallet
     await db.savePlayerWallet({
       fid,
-      walletAddress: walletAddress.toLowerCase(),
-      createdAt: new Date().toISOString()
+      wallet_address: walletAddress.toLowerCase(),
+      created_at: new Date().toISOString()
     });
 
     console.log('Wallet saved:', { fid, walletAddress });
@@ -106,8 +106,8 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       connected: true,
-      walletAddress: wallet.walletAddress,
-      createdAt: wallet.createdAt
+      walletAddress: wallet.wallet_address,
+      createdAt: wallet.created_at
     });
 
   } catch (error) {
