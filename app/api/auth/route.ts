@@ -47,15 +47,25 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    const domain = getUrlHost(request);
+    const token = authorization.split(" ")[1] as string;
+
+    console.log("Auth attempt:", {
+      domain,
+      tokenPreview: token.substring(0, 20) + "...",
+      origin: request.headers.get("origin"),
+      host: request.headers.get("host"),
+    });
+
     // Now we verify the token. `domain` must match the domain of the request.
     // In our case, we're using the `getUrlHost` function to get the domain of the request
     // based on the Vercel environment. This will vary depending on your hosting provider.
     const payload = await client.verifyJwt({
-      token: authorization.split(" ")[1] as string,
-      domain: getUrlHost(request),
+      token,
+      domain,
     });
 
-    console.log("payload", payload);
+    console.log("Auth success - payload:", payload);
 
     // If the token was valid, `payload.sub` will be the user's Farcaster ID.
     const userFid = payload.sub;
@@ -71,11 +81,24 @@ export async function GET(request: NextRequest) {
     });
 
   } catch (e) {
+    console.error("Auth verification failed:", {
+      error: e,
+      errorType: e instanceof Errors.InvalidTokenError ? 'InvalidTokenError' : 'Unknown',
+      message: e instanceof Error ? e.message : 'Unknown error',
+    });
+
     if (e instanceof Errors.InvalidTokenError) {
-      return NextResponse.json({ message: "Invalid token" }, { status: 401 });
+      return NextResponse.json({
+        success: false,
+        message: "Invalid token",
+        error: e.message
+      }, { status: 401 });
     }
     if (e instanceof Error) {
-      return NextResponse.json({ message: e.message }, { status: 500 });
+      return NextResponse.json({
+        success: false,
+        message: e.message
+      }, { status: 500 });
     }
     throw e;
   }
