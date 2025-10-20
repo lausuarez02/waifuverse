@@ -16,6 +16,9 @@ interface WaifuCardProps {
   };
   captured?: boolean;
   onClick?: () => void;
+  onMint?: () => void;
+  minted?: boolean;
+  mintable?: boolean; // Can this waifu be minted?
 }
 
 const rarityColors = {
@@ -35,6 +38,9 @@ export function WaifuCard({
   stats,
   captured = false,
   onClick,
+  onMint,
+  minted = false,
+  mintable = false,
 }: WaifuCardProps) {
   return (
     <div
@@ -118,6 +124,25 @@ export function WaifuCard({
               </div>
               <span className={styles.statValue}>{stats.speed}</span>
             </div>
+          </div>
+        )}
+
+        {/* Mint Button */}
+        {captured && mintable && !minted && onMint && (
+          <button
+            className={styles.mintButton}
+            onClick={(e) => {
+              e.stopPropagation();
+              onMint();
+            }}
+          >
+            ⚡ MINT NFT
+          </button>
+        )}
+
+        {minted && (
+          <div className={styles.mintedBadge}>
+            ✓ MINTED
           </div>
         )}
       </div>

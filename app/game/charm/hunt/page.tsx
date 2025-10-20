@@ -102,14 +102,33 @@ export default function HuntPage() {
     setPermissionRequested(granted);
   }
 
-  function handleCapture() {
+  async function handleCapture() {
     if (!spawn || !canSee) return;
 
     setCapturing(true);
 
     // Wait for collar animation to complete
-    setTimeout(() => {
+    setTimeout(async () => {
+      // Save to local storage
       captureWaifu(spawn.id, spawn.name, spawn.emoji, spawn.capturedImg);
+
+      // Also save to backend
+      try {
+        const token = localStorage.getItem('fc_auth_token');
+        if (token) {
+          await fetch('/api/capture', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ waifuId: spawn.id })
+          });
+        }
+      } catch (err) {
+        console.error('Failed to save capture to backend:', err);
+        // Continue anyway - local storage capture still works
+      }
 
       // Navigate after showing captured message
       setTimeout(() => {

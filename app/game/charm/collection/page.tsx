@@ -37,10 +37,73 @@ const waifuData: Record<string, {
 export default function CollectionPage() {
   const router = useRouter();
   const [captured, setCaptured] = useState<CapturedWaifu[]>([]);
+  const [minted, setMinted] = useState<Set<string>>(new Set());
+  const [minting, setMinting] = useState<string | null>(null);
 
   useEffect(() => {
     setCaptured(getCaptured());
+
+    // Load minted status from backend
+    async function loadMints() {
+      try {
+        const token = localStorage.getItem('fc_auth_token');
+        if (token) {
+          const res = await fetch('/api/mints', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (res.ok) {
+            const data = await res.json();
+            setMinted(new Set(data.mints.map((m: {waifuId: string}) => m.waifuId)));
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load mints:', err);
+      }
+    }
+    loadMints();
   }, []);
+
+  async function handleMint(waifuId: string, walletAddress: string) {
+    setMinting(waifuId);
+
+    try {
+      const token = localStorage.getItem('fc_auth_token');
+      if (!token) {
+        alert('Please sign in to mint NFTs');
+        return;
+      }
+
+      // Get mint signature from backend
+      const res = await fetch('/api/mint-signature', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ playerAddress: walletAddress, waifuId })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert(`Mint failed: ${data.error}`);
+        return;
+      }
+
+      console.log('Mint signature received:', data);
+      alert(`Mint signature ready! Supply: ${data.supply.remaining}/${data.supply.max} remaining\n\nSignature: ${data.signature.substring(0, 20)}...\n\nNow you would call the blockchain contract with this signature.`);
+
+      // TODO: Call blockchain contract here with the signature
+      // For now we'll just mark it as minted in UI
+      setMinted(prev => new Set([...prev, waifuId]));
+
+    } catch (err) {
+      console.error('Mint error:', err);
+      alert('Failed to mint NFT');
+    } finally {
+      setMinting(null);
+    }
+  }
 
   return (
     <div className={styles.container}>
@@ -91,6 +154,9 @@ export default function CollectionPage() {
               };
               const rarity = rarityMap[waifu.id] || 'common';
 
+              const isMinted = minted.has(waifu.id);
+              const isMinting = minting === waifu.id;
+
               return (
                 <WaifuCard
                   key={waifu.id}
@@ -102,6 +168,14 @@ export default function CollectionPage() {
                   lore={data.lore}
                   stats={data.stats}
                   captured={true}
+                  mintable={true}
+                  minted={isMinted}
+                  onMint={() => {
+                    // For now, use a placeholder wallet address
+                    // In production, this would come from wallet connection
+                    const testWallet = '0x52eF0e850337ecEC348C41919862dBAac42F620B';
+                    handleMint(waifu.id, testWallet);
+                  }}
                 />
               );
             })}
