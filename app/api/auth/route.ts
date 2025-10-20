@@ -10,7 +10,7 @@ function getUrlHost(request: NextRequest): string {
   if (origin) {
     try {
       const url = new URL(origin);
-      return url.host;
+      return normalizeHost(url.host);
     } catch (error) {
       console.warn("Invalid origin header:", origin, error);
     }
@@ -19,7 +19,7 @@ function getUrlHost(request: NextRequest): string {
   // Fallback to Host header
   const host = request.headers.get("host");
   if (host) {
-    return host;
+    return normalizeHost(host);
   }
 
   // Final fallback to environment variables (your original logic)
@@ -33,7 +33,16 @@ function getUrlHost(request: NextRequest): string {
   }
 
   const url = new URL(urlValue);
-  return url.host;
+  return normalizeHost(url.host);
+}
+
+// Normalize host by removing www subdomain to match Farcaster JWT aud claim
+function normalizeHost(host: string): string {
+  // Remove www. prefix if present
+  if (host.startsWith('www.')) {
+    return host.substring(4);
+  }
+  return host;
 }
 
 export async function GET(request: NextRequest) {
@@ -64,11 +73,12 @@ export async function GET(request: NextRequest) {
 
     console.log("Auth attempt:", {
       domain,
+      rawHost: request.headers.get("host"),
+      normalizedDomain: domain,
       tokenPreview: token.substring(0, 20) + "...",
-      origin: request.headers.get("origin"),
-      host: request.headers.get("host"),
       decodedAud: decodedPayload?.aud,
       decodedIss: decodedPayload?.iss,
+      domainsMatch: domain === decodedPayload?.aud,
     });
 
     // Now we verify the token. `domain` must match the domain of the request.
