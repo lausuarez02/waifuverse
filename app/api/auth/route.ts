@@ -81,15 +81,30 @@ export async function GET(request: NextRequest) {
       domainsMatch: domain === decodedPayload?.aud,
     });
 
-    // Now we verify the token. `domain` must match the domain of the request.
-    // In our case, we're using the `getUrlHost` function to get the domain of the request
-    // based on the Vercel environment. This will vary depending on your hosting provider.
-    const payload = await client.verifyJwt({
-      token,
-      domain,
-    });
-
-    console.log("Auth success - payload:", payload);
+    // Try to verify with the normalized domain first, then with www prefix
+    // This handles cases where Farcaster issues tokens with either variant
+    let payload;
+    try {
+      payload = await client.verifyJwt({
+        token,
+        domain, // Try normalized version first (without www)
+      });
+      console.log("Auth success with normalized domain:", domain);
+    } catch (e) {
+      // If that fails and domain doesn't have www, try with www prefix
+      if (!domain.startsWith('www.')) {
+        const wwwDomain = `www.${domain}`;
+        console.log("Retrying with www domain:", wwwDomain);
+        payload = await client.verifyJwt({
+          token,
+          domain: wwwDomain,
+        });
+        console.log("Auth success with www domain:", wwwDomain);
+      } else {
+        // Re-throw if we already tried www or it's a different error
+        throw e;
+      }
+    }
 
     // If the token was valid, `payload.sub` will be the user's Farcaster ID.
     const userFid = payload.sub;
