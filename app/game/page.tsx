@@ -18,9 +18,17 @@ export default function GameDashboard() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Check for existing token on mount
+  // Check for existing token on mount and tell SDK app is ready
   useEffect(() => {
-    async function checkToken() {
+    async function initializeApp() {
+      // Tell Farcaster SDK that the app is ready to display
+      try {
+        await sdk.actions.ready();
+      } catch (error) {
+        console.error('Failed to signal ready:', error);
+      }
+
+      // Check for saved authentication token
       const savedToken = localStorage.getItem('fc_auth_token');
       if (savedToken) {
         setToken(savedToken);
@@ -43,7 +51,7 @@ export default function GameDashboard() {
         }
       }
     }
-    checkToken();
+    initializeApp();
   }, []);
 
   async function signIn() {
