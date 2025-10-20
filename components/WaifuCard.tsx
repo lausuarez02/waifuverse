@@ -1,5 +1,5 @@
 "use client";
-import Image from 'next/image';
+import AnimatedSprite from './AnimatedSprite';
 import styles from './WaifuCard.module.css';
 
 interface WaifuCardProps {
@@ -50,13 +50,16 @@ export function WaifuCard({
         {rarity.toUpperCase()}
       </div>
 
-      {/* Waifu Image */}
+      {/* Waifu Image - Using AnimatedSprite */}
       <div className={styles.imageContainer}>
-        <Image
+        <AnimatedSprite
           src={image}
-          alt={name}
-          width={200}
-          height={200}
+          frameWidth={240}
+          frameHeight={240}
+          totalFrames={5}
+          framesPerRow={5}
+          row={0}
+          fps={8}
           className={styles.image}
         />
         {captured && (

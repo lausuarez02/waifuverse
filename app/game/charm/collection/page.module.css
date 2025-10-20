@@ -78,35 +78,11 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1.5rem;
-  max-width: 1200px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1400px;
   margin: 0 auto;
-}
-
-.card {
-  text-align: center;
-  transition: all 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-5px) scale(1.02);
-}
-
-.cardSprite {
-  width: 240px;
-  height: 240px;
-  margin: 0 auto 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cardDate {
-  font-family: var(--font-press-start), monospace;
-  font-size: 0.5rem;
-  color: #f15bb5;
-  width: 100%;
+  padding: 1rem;
 }
 
 .footer {

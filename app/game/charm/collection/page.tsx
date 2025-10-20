@@ -2,10 +2,37 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/8bit/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/8bit/card";
+import { WaifuCard } from "@/components/WaifuCard";
 import { getCaptured, type CapturedWaifu } from "@/lib/store";
-import AnimatedSprite from "@/components/AnimatedSprite";
 import styles from "./page.module.css";
+
+// Waifu data with stats and lore
+const waifuData: Record<string, {
+  element: string;
+  lore: string;
+  stats: { power: number; charm: number; speed: number };
+}> = {
+  w1: {
+    element: "fire",
+    lore: "A fierce warrior from the Land of Cherry Blossoms. Her determination is unmatched.",
+    stats: { power: 75, charm: 85, speed: 70 }
+  },
+  w2: {
+    element: "dark",
+    lore: "A mysterious guardian of the night. She moves silently under the moon's glow.",
+    stats: { power: 82, charm: 90, speed: 88 }
+  },
+  w3: {
+    element: "ice",
+    lore: "Born in the frozen peaks, she commands the power of eternal winter.",
+    stats: { power: 88, charm: 78, speed: 65 }
+  },
+  w4: {
+    element: "earth",
+    lore: "A gentle soul with deep connection to nature and all living things.",
+    stats: { power: 70, charm: 92, speed: 60 }
+  }
+};
 
 export default function CollectionPage() {
   const router = useRouter();
@@ -48,31 +75,36 @@ export default function CollectionPage() {
           </div>
         ) : (
           <div className={styles.grid}>
-            {captured.map((waifu) => (
-              <Card key={waifu.id} className={styles.card}>
-                <CardHeader>
-                  <CardTitle>{waifu.name}</CardTitle>
-                  <CardDescription>{waifu.emoji} Captured Waifu</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className={styles.cardSprite}>
-                    <AnimatedSprite
-                      src={waifu.capturedImg}
-                      frameWidth={240}
-                      frameHeight={240}
-                      totalFrames={5}
-                      framesPerRow={5}
-                      fps={8}
-                    />
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <p className={styles.cardDate}>
-                    {new Date(waifu.capturedAt).toLocaleDateString()}
-                  </p>
-                </CardFooter>
-              </Card>
-            ))}
+            {captured.map((waifu) => {
+              const data = waifuData[waifu.id] || {
+                element: "light",
+                lore: "A mysterious waifu with unknown origins.",
+                stats: { power: 50, charm: 50, speed: 50 }
+              };
+
+              // Determine rarity from waifu ID or default to common
+              const rarityMap: Record<string, 'common' | 'rare' | 'epic' | 'legendary'> = {
+                w1: 'common',
+                w2: 'rare',
+                w3: 'epic',
+                w4: 'common'
+              };
+              const rarity = rarityMap[waifu.id] || 'common';
+
+              return (
+                <WaifuCard
+                  key={waifu.id}
+                  id={waifu.id}
+                  name={waifu.name}
+                  image={waifu.capturedImg}
+                  rarity={rarity}
+                  element={data.element}
+                  lore={data.lore}
+                  stats={data.stats}
+                  captured={true}
+                />
+              );
+            })}
           </div>
         )}
       </div>

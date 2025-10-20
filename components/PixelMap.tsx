@@ -75,12 +75,23 @@ function createPlayerIcon() {
 
 // Removed createDecoIcon - not needed without decorative objects
 
-// Component to re-center map when center prop changes
-function RecenterMap({ center }: { center: [number, number] }) {
+// Component to update player position marker without forcing map view
+// This allows users to freely pan the map while still tracking their location
+function UpdatePlayerPosition({ center }: { center: [number, number] }) {
   const map = useMap();
+
+  // Only set initial view on mount, don't force recenter on position updates
   useEffect(() => {
-    map.setView(center);
+    // Check if this is the first time we're setting a valid position
+    const currentCenter = map.getCenter();
+    const isDefaultPosition = currentCenter.lat === 0 && currentCenter.lng === 0;
+
+    if (isDefaultPosition) {
+      map.setView(center);
+    }
+    // After initial load, we don't force recenter - user can pan freely
   }, [center, map]);
+
   return null;
 }
 
@@ -141,7 +152,7 @@ export default function PixelMap({
         zoomControl={true}
         preferCanvas={true}
       >
-        <RecenterMap center={center} />
+        <UpdatePlayerPosition center={center} />
 
         {/* Single layer approach - OSM with custom CSS filter */}
         <TileLayer
