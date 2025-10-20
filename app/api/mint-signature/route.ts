@@ -41,7 +41,10 @@ export async function POST(request: NextRequest) {
   try {
     // 1. Get authenticated player from JWT
     const fid = await getAuthenticatedFid(request);
+    console.log('Mint signature request - FID:', fid);
+
     if (!fid) {
+      console.error('Mint signature - No FID found, auth failed');
       return NextResponse.json(
         { error: 'Unauthorized - please sign in' },
         { status: 401 }

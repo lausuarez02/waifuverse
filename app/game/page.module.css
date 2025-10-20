@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: url('/menu_photo_mobile.jpg') center/cover no-repeat;
+  background: url('/menu_photo_mobile.jpeg') center/cover no-repeat;
   color: white;
   position: relative;
   image-rendering: pixelated;

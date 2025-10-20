@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useAccount } from "wagmi";
 import { Button } from "@/components/ui/8bit/button";
 import { WaifuCard } from "@/components/WaifuCard";
 import { getCaptured, type CapturedWaifu } from "@/lib/store";
@@ -36,6 +37,7 @@ const waifuData: Record<string, {
 
 export default function CollectionPage() {
   const router = useRouter();
+  const { address, isConnected } = useAccount();
   const [captured, setCaptured] = useState<CapturedWaifu[]>([]);
   const [minted, setMinted] = useState<Set<string>>(new Set());
 
@@ -62,13 +64,39 @@ export default function CollectionPage() {
     loadMints();
   }, []);
 
-  async function handleMint(waifuId: string, walletAddress: string) {
+  async function handleMint(waifuId: string) {
     try {
+      // Check wallet connection
+      if (!isConnected || !address) {
+        alert('Please connect your wallet first to mint NFTs');
+        return;
+      }
+
       const token = localStorage.getItem('fc_auth_token');
+      console.log('Token found:', token ? 'Yes' : 'No');
+      console.log('Wallet address:', address);
+
       if (!token) {
         alert('Please sign in to mint NFTs');
         return;
       }
+
+      // First, save the wallet address to backend if not already saved
+      try {
+        await fetch('/api/wallet', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ walletAddress: address })
+        });
+        console.log('Wallet saved/verified');
+      } catch (err) {
+        console.error('Failed to save wallet:', err);
+      }
+
+      console.log('Requesting mint signature for:', { waifuId, playerAddress: address });
 
       // Get mint signature from backend
       const res = await fetch('/api/mint-signature', {
@@ -77,13 +105,20 @@ export default function CollectionPage() {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify({ playerAddress: walletAddress, waifuId })
+        body: JSON.stringify({ playerAddress: address, waifuId })
       });
 
       const data = await res.json();
+      console.log('Mint signature response:', { status: res.status, data });
 
       if (!res.ok) {
-        alert(`Mint failed: ${data.error}`);
+        if (res.status === 401) {
+          alert('Session expired. Please refresh the page and sign in again.');
+        } else if (res.status === 403) {
+          alert('Wallet verification failed. Please try reconnecting your wallet.');
+        } else {
+          alert(`Mint failed: ${data.error}`);
+        }
         return;
       }
 
@@ -164,12 +199,7 @@ export default function CollectionPage() {
                   captured={true}
                   mintable={true}
                   minted={isMinted}
-                  onMint={() => {
-                    // For now, use a placeholder wallet address
-                    // In production, this would come from wallet connection
-                    const testWallet = '0x52eF0e850337ecEC348C41919862dBAac42F620B';
-                    handleMint(waifu.id, testWallet);
-                  }}
+                  onMint={() => handleMint(waifu.id)}
                 />
               );
             })}
