@@ -52,8 +52,10 @@ export async function POST(request: NextRequest) {
     }
 
     const { playerAddress, waifuId } = await request.json();
+    console.log('Request data:', { playerAddress, waifuId });
 
     if (!playerAddress || !waifuId) {
+      console.error('Missing data:', { playerAddress, waifuId });
       return NextResponse.json(
         { error: 'Missing playerAddress or waifuId' },
         { status: 400 }
@@ -62,6 +64,7 @@ export async function POST(request: NextRequest) {
 
     // Validate address format
     if (!ethers.isAddress(playerAddress)) {
+      console.error('Invalid address format:', playerAddress);
       return NextResponse.json(
         { error: 'Invalid wallet address' },
         { status: 400 }
@@ -70,7 +73,12 @@ export async function POST(request: NextRequest) {
 
     // 2. Verify this wallet belongs to this player
     const playerWallet = await db.getPlayerWallet(fid);
+    console.log('Player wallet from DB:', playerWallet);
     if (!playerWallet || playerWallet.wallet_address.toLowerCase() !== playerAddress.toLowerCase()) {
+      console.error('Wallet mismatch:', {
+        dbWallet: playerWallet?.wallet_address,
+        requestWallet: playerAddress
+      });
       return NextResponse.json(
         { error: 'Wallet does not belong to this player - please connect your wallet first' },
         { status: 403 }
@@ -79,7 +87,9 @@ export async function POST(request: NextRequest) {
 
     // 3. Get waifu spawn data
     const spawn = await db.getSpawnById(waifuId);
+    console.log('Spawn data:', spawn ? { id: spawn.id, name: spawn.name } : 'NOT FOUND');
     if (!spawn) {
+      console.error('Waifu not found:', waifuId);
       return NextResponse.json(
         { error: 'Waifu not found' },
         { status: 404 }
@@ -89,7 +99,9 @@ export async function POST(request: NextRequest) {
     // 4. Check if spawn is still active
     const now = new Date();
     const spawnEnd = new Date(spawn.spawn_end);
+    console.log('Spawn time check:', { now, spawnEnd, expired: now > spawnEnd });
     if (now > spawnEnd) {
+      console.error('Spawn expired:', { now, spawnEnd });
       return NextResponse.json(
         { error: 'This waifu spawn has expired' },
         { status: 400 }
@@ -97,7 +109,9 @@ export async function POST(request: NextRequest) {
     }
 
     // 5. Check if supply is available
+    console.log('Supply check:', { current: spawn.current_supply, max: spawn.max_supply });
     if (spawn.current_supply >= spawn.max_supply) {
+      console.error('Supply exhausted:', { current: spawn.current_supply, max: spawn.max_supply });
       return NextResponse.json(
         { error: 'All copies of this waifu have been minted' },
         { status: 400 }
@@ -106,7 +120,9 @@ export async function POST(request: NextRequest) {
 
     // 6. Check if player captured this waifu
     const hasCapture = await db.hasCapture(fid, waifuId);
+    console.log('Has capture:', hasCapture);
     if (!hasCapture) {
+      console.error('Player has not captured this waifu:', { fid, waifuId });
       return NextResponse.json(
         { error: 'You have not captured this waifu yet' },
         { status: 400 }
@@ -115,7 +131,9 @@ export async function POST(request: NextRequest) {
 
     // 7. Check if already minted
     const alreadyMinted = await db.hasMinted(fid, waifuId);
+    console.log('Already minted:', alreadyMinted);
     if (alreadyMinted) {
+      console.error('Already minted:', { fid, waifuId });
       return NextResponse.json(
         { error: 'You already minted this waifu' },
         { status: 400 }

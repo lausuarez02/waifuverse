@@ -1,10 +1,12 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAccount } from "wagmi";
+import { useAccount, useWriteContract, useWaitForTransactionReceipt } from "wagmi";
+import { parseEther } from "viem";
 import { Button } from "@/components/ui/8bit/button";
 import { WaifuCard } from "@/components/WaifuCard";
 import { getCaptured, type CapturedWaifu } from "@/lib/store";
+import { WAIFU_CONTRACT_ADDRESS, WAIFU_CONTRACT_ABI } from "@/lib/contract-abi";
 import styles from "./page.module.css";
 
 // Waifu data with stats and lore
@@ -38,8 +40,12 @@ const waifuData: Record<string, {
 export default function CollectionPage() {
   const router = useRouter();
   const { address, isConnected } = useAccount();
+  const { writeContract, data: hash, isPending, error: writeError } = useWriteContract();
+  const { isLoading: isConfirming, isSuccess } = useWaitForTransactionReceipt({ hash });
+
   const [captured, setCaptured] = useState<CapturedWaifu[]>([]);
   const [minted, setMinted] = useState<Set<string>>(new Set());
+  const [mintingWaifuId, setMintingWaifuId] = useState<string | null>(null);
 
   useEffect(() => {
     // Load captures from backend first, fallback to localStorage
@@ -142,6 +148,8 @@ export default function CollectionPage() {
         return;
       }
 
+      setMintingWaifuId(waifuId);
+
       // First, save the wallet address to backend if not already saved
       try {
         const walletRes = await fetch('/api/wallet', {
@@ -157,6 +165,7 @@ export default function CollectionPage() {
         if (walletRes.status === 401) {
           localStorage.removeItem('fc_auth_token');
           alert('Your session has expired. Please refresh the page and sign in again.');
+          setMintingWaifuId(null);
           return;
         }
 
@@ -189,21 +198,55 @@ export default function CollectionPage() {
         } else {
           alert(`Mint failed: ${data.error}`);
         }
+        setMintingWaifuId(null);
         return;
       }
 
       console.log('Mint signature received:', data);
-      alert(`Mint signature ready! Supply: ${data.supply.remaining}/${data.supply.max} remaining\n\nSignature: ${data.signature.substring(0, 20)}...\n\nNow you would call the blockchain contract with this signature.`);
 
-      // TODO: Call blockchain contract here with the signature
-      // For now we'll just mark it as minted in UI
-      setMinted(prev => new Set([...prev, waifuId]));
+      // Call blockchain contract to mint!
+      const priceInEth = data.price || '0.001'; // Default to 0.001 ETH if not specified
+
+      console.log('Calling contract mint...', {
+        contract: WAIFU_CONTRACT_ADDRESS,
+        waifuId: data.contractTokenId,
+        signature: data.signature,
+        value: priceInEth
+      });
+
+      writeContract({
+        address: WAIFU_CONTRACT_ADDRESS,
+        abi: WAIFU_CONTRACT_ABI,
+        functionName: 'mint',
+        args: [BigInt(data.contractTokenId), data.signature as `0x${string}`],
+        value: parseEther(priceInEth)
+      });
 
     } catch (err) {
       console.error('Mint error:', err);
-      alert('Failed to mint NFT');
+      alert('Failed to mint NFT: ' + (err as Error).message);
+      setMintingWaifuId(null);
     }
   }
+
+  // Handle transaction success
+  useEffect(() => {
+    if (isSuccess && mintingWaifuId) {
+      console.log('✅ Mint successful! TX Hash:', hash);
+      alert(`NFT Minted Successfully! 🎉\n\nTransaction: ${hash}\n\nView on BaseScan: https://basescan.org/tx/${hash}`);
+      setMinted(prev => new Set([...prev, mintingWaifuId]));
+      setMintingWaifuId(null);
+    }
+  }, [isSuccess, hash, mintingWaifuId]);
+
+  // Handle transaction error
+  useEffect(() => {
+    if (writeError) {
+      console.error('Contract write error:', writeError);
+      alert('Transaction failed: ' + writeError.message);
+      setMintingWaifuId(null);
+    }
+  }, [writeError]);
 
   return (
     <div className={styles.container}>
@@ -255,6 +298,7 @@ export default function CollectionPage() {
               const rarity = rarityMap[waifu.id] || 'common';
 
               const isMinted = minted.has(waifu.id);
+              const isMinting = mintingWaifuId === waifu.id && (isPending || isConfirming);
 
               return (
                 <WaifuCard
@@ -267,7 +311,7 @@ export default function CollectionPage() {
                   lore={data.lore}
                   stats={data.stats}
                   captured={true}
-                  mintable={true}
+                  mintable={!isMinting && !isMinted}
                   minted={isMinted}
                   onMint={() => handleMint(waifu.id)}
                 />
