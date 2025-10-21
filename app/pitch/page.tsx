@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/8bit/button";
 import styles from "./page.module.css";
@@ -42,7 +43,7 @@ export default function PitchDeck() {
           <div className={`${styles.introTextContainer} ${currentSlide === 1 ? styles.animate : ""}`}>
             <p className={`${styles.introLine} ${styles.line1}`}>You found her.</p>
             <p className={`${styles.introLine} ${styles.line2}`}>You charmed her.</p>
-            <p className={`${styles.introLine} ${styles.line3}`}>She's with you now.</p>
+            <p className={`${styles.introLine} ${styles.line3}`}>She&apos;s with you now.</p>
             <p className={`${styles.introLine} ${styles.introHighlight} ${styles.line4}`}>Make her real.</p>
           </div>
         </div>
@@ -80,7 +81,7 @@ export default function PitchDeck() {
                 <rect x="40" y="75" width="20" height="10" fill="#f15bb5" />
               </svg>
               <p className={styles.whyText}>
-                Many players don't chase raw power—they seek bond and dream of making her real.
+                Many players don&apos;t chase raw power—they seek bond and dream of making her real.
               </p>
             </div>
 
@@ -162,7 +163,7 @@ export default function PitchDeck() {
                 <rect x="45" y="56" width="10" height="8" fill="#000" />
               </svg>
               <p className={styles.whyText}>
-                The visual evolution (pixel → illustration → photo) isn't just a mechanic; it's an emotional progression.
+                The visual evolution (pixel → illustration → photo) isn&apos;t just a mechanic; it&apos;s an emotional progression.
               </p>
             </div>
           </div>
@@ -386,7 +387,7 @@ export default function PitchDeck() {
           <div className={styles.teamGrid}>
             <div className={styles.teamMember}>
               <div className={styles.pixelAvatar}>
-                <img src="/lordfilipo.jpg" alt="lordfilipo" className={styles.avatarImage} />
+                <Image src="/lordfilipo.jpg" alt="lordfilipo" className={styles.avatarImage} width={100} height={100} />
               </div>
               <h3 className={styles.memberName}>lordfilipo</h3>
               <p className={styles.memberRole}>Co-Founder</p>
@@ -394,7 +395,7 @@ export default function PitchDeck() {
 
             <div className={styles.teamMember}>
               <div className={styles.pixelAvatar}>
-                <img src="/lautaro.png" alt="lautaro" className={styles.avatarImage} />
+                <Image src="/lautaro.png" alt="lautaro" className={styles.avatarImage} width={100} height={100} />
               </div>
               <h3 className={styles.memberName}>lautaro</h3>
               <p className={styles.memberRole}>Co-Founder</p>

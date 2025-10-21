@@ -52,6 +52,14 @@ export default function CollectionPage() {
             headers: { 'Authorization': `Bearer ${token}` }
           });
 
+          // Check if token expired
+          if (capturesRes.status === 401) {
+            console.log('Token expired, clearing and using localStorage');
+            localStorage.removeItem('fc_auth_token');
+            setCaptured(getCaptured());
+            return;
+          }
+
           if (capturesRes.ok) {
             const capturesData = await capturesRes.json() as {
               captures: Array<{ waifuId: string; capturedAt: string }>
@@ -136,7 +144,7 @@ export default function CollectionPage() {
 
       // First, save the wallet address to backend if not already saved
       try {
-        await fetch('/api/wallet', {
+        const walletRes = await fetch('/api/wallet', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -144,6 +152,14 @@ export default function CollectionPage() {
           },
           body: JSON.stringify({ walletAddress: address })
         });
+
+        // Check if token expired
+        if (walletRes.status === 401) {
+          localStorage.removeItem('fc_auth_token');
+          alert('Your session has expired. Please refresh the page and sign in again.');
+          return;
+        }
+
         console.log('Wallet saved/verified');
       } catch (err) {
         console.error('Failed to save wallet:', err);
@@ -166,6 +182,7 @@ export default function CollectionPage() {
 
       if (!res.ok) {
         if (res.status === 401) {
+          localStorage.removeItem('fc_auth_token');
           alert('Session expired. Please refresh the page and sign in again.');
         } else if (res.status === 403) {
           alert('Wallet verification failed. Please try reconnecting your wallet.');
