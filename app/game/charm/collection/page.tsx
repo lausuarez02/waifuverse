@@ -53,23 +53,36 @@ export default function CollectionPage() {
           });
 
           if (capturesRes.ok) {
-            const capturesData = await capturesRes.json();
+            const capturesData = await capturesRes.json() as {
+              captures: Array<{ waifuId: string; capturedAt: string }>
+            };
             console.log('Loaded captures from DB:', capturesData);
 
             // Transform DB captures to CapturedWaifu format
             // We need to get the spawn data to fill in name, emoji, capturedImg
             const spawnsRes = await fetch('/api/spawns');
             if (spawnsRes.ok) {
-              const spawnsData = await spawnsRes.json();
-              const spawnsMap = new Map(spawnsData.spawns.map((s: any) => [s.id, s]));
+              const spawnsData = await spawnsRes.json() as {
+                spawns: Array<{
+                  id: string;
+                  name: string;
+                  emoji: string;
+                  img: string;
+                  capturedImg: string;
+                }>
+              };
+              const spawnsMap = new Map(
+                spawnsData.spawns.map(s => [s.id, s])
+              );
 
-              const dbCaptures: CapturedWaifu[] = capturesData.captures.map((c: any) => {
+              const dbCaptures: CapturedWaifu[] = capturesData.captures.map(c => {
                 const spawn = spawnsMap.get(c.waifuId);
                 return {
                   id: c.waifuId,
                   name: spawn?.name || 'Unknown',
                   emoji: spawn?.emoji || '❓',
-                  capturedImg: spawn?.capturedImg || spawn?.img || ''
+                  capturedImg: spawn?.capturedImg || spawn?.img || '',
+                  capturedAt: new Date(c.capturedAt).getTime()
                 };
               });
 
@@ -85,8 +98,10 @@ export default function CollectionPage() {
             headers: { 'Authorization': `Bearer ${token}` }
           });
           if (mintsRes.ok) {
-            const mintsData = await mintsRes.json();
-            setMinted(new Set(mintsData.mints.map((m: {waifuId: string}) => m.waifuId)));
+            const mintsData = await mintsRes.json() as {
+              mints: Array<{ waifuId: string }>
+            };
+            setMinted(new Set(mintsData.mints.map(m => m.waifuId)));
           }
         } else {
           // No token - use localStorage
