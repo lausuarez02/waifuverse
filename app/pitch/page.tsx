@@ -39,12 +39,12 @@ export default function PitchDeck() {
         className={`${styles.slide} ${styles.introSlide} ${currentSlide === 1 ? styles.active : ""}`}
       >
         <div className={styles.introContent}>
-          <p className={styles.introText}>
-            You found her.<br />
-            You charmed her.<br />
-            She's with you now.<br />
-            <span className={styles.introHighlight}>Make her real.</span>
-          </p>
+          <div className={`${styles.introTextContainer} ${currentSlide === 1 ? styles.animate : ""}`}>
+            <p className={`${styles.introLine} ${styles.line1}`}>You found her.</p>
+            <p className={`${styles.introLine} ${styles.line2}`}>You charmed her.</p>
+            <p className={`${styles.introLine} ${styles.line3}`}>She's with you now.</p>
+            <p className={`${styles.introLine} ${styles.introHighlight} ${styles.line4}`}>Make her real.</p>
+          </div>
         </div>
       </div>
 
