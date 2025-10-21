@@ -42,26 +42,64 @@ export default function CollectionPage() {
   const [minted, setMinted] = useState<Set<string>>(new Set());
 
   useEffect(() => {
-    setCaptured(getCaptured());
-
-    // Load minted status from backend
-    async function loadMints() {
+    // Load captures from backend first, fallback to localStorage
+    async function loadData() {
       try {
         const token = localStorage.getItem('fc_auth_token');
         if (token) {
-          const res = await fetch('/api/mints', {
+          // Load captures from database
+          const capturesRes = await fetch('/api/capture', {
             headers: { 'Authorization': `Bearer ${token}` }
           });
-          if (res.ok) {
-            const data = await res.json();
-            setMinted(new Set(data.mints.map((m: {waifuId: string}) => m.waifuId)));
+
+          if (capturesRes.ok) {
+            const capturesData = await capturesRes.json();
+            console.log('Loaded captures from DB:', capturesData);
+
+            // Transform DB captures to CapturedWaifu format
+            // We need to get the spawn data to fill in name, emoji, capturedImg
+            const spawnsRes = await fetch('/api/spawns');
+            if (spawnsRes.ok) {
+              const spawnsData = await spawnsRes.json();
+              const spawnsMap = new Map(spawnsData.spawns.map((s: any) => [s.id, s]));
+
+              const dbCaptures: CapturedWaifu[] = capturesData.captures.map((c: any) => {
+                const spawn = spawnsMap.get(c.waifuId);
+                return {
+                  id: c.waifuId,
+                  name: spawn?.name || 'Unknown',
+                  emoji: spawn?.emoji || '❓',
+                  capturedImg: spawn?.capturedImg || spawn?.img || ''
+                };
+              });
+
+              setCaptured(dbCaptures);
+            }
+          } else {
+            // Fallback to localStorage if not authenticated
+            setCaptured(getCaptured());
           }
+
+          // Load minted status
+          const mintsRes = await fetch('/api/mints', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (mintsRes.ok) {
+            const mintsData = await mintsRes.json();
+            setMinted(new Set(mintsData.mints.map((m: {waifuId: string}) => m.waifuId)));
+          }
+        } else {
+          // No token - use localStorage
+          setCaptured(getCaptured());
         }
       } catch (err) {
-        console.error('Failed to load mints:', err);
+        console.error('Failed to load data:', err);
+        // Fallback to localStorage on error
+        setCaptured(getCaptured());
       }
     }
-    loadMints();
+
+    loadData();
   }, []);
 
   async function handleMint(waifuId: string) {
