@@ -30,11 +30,128 @@
   visibility: visible;
 }
 
+/* Default Background for slides without specific backgrounds */
+.defaultBgSlide {
+  background-image: url('/waifuversepitchcity.jpeg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.defaultBgSlide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.defaultBgSlide .slideContent,
+.defaultBgSlide .splitLayout,
+.defaultBgSlide .businessContent {
+  position: relative;
+  z-index: 1;
+}
+
 .slideContent {
   max-width: 1200px;
   width: 100%;
   text-align: center;
   color: white;
+}
+
+/* Slide 0: Hook */
+.hookSlide {
+  background-image: url('/waifusimpatica.jpeg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hookSlide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.hookSlide .slideContent {
+  position: relative;
+  z-index: 1;
+}
+
+.hookTitle {
+  font-size: clamp(1.5rem, 6vw, 3rem);
+  color: #f15bb5;
+  margin-bottom: 2rem;
+  text-shadow: 4px 4px 0px #000;
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hookTagline {
+  font-size: clamp(1rem, 4vw, 2rem);
+  color: #fee2f8;
+  text-shadow: 3px 3px 0px #000;
+  letter-spacing: 0.05em;
+  line-height: 2;
+}
+
+/* Slide 1: Intro Image */
+.introSlide {
+  background-image: url('/wiafuversepitch1.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.introSlide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.introContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.introText {
+  font-size: clamp(1.2rem, 4vw, 2.5rem);
+  color: white;
+  text-align: center;
+  line-height: 2.5;
+  text-shadow: 4px 4px 0px #000, 0 0 20px rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.05em;
+  max-width: 90%;
+}
+
+.introHighlight {
+  color: #f15bb5;
+  text-shadow: 4px 4px 0px #000, 0 0 30px rgba(241, 91, 181, 0.8);
+  display: block;
+  margin-top: 1rem;
+  font-size: 1.2em;
 }
 
 /* Typography */
@@ -180,6 +297,231 @@
   filter: grayscale(100%) contrast(200%);
 }
 
+/* Slide 2: Why Waifuverse */
+.whySlide {
+  background-image: url('/waifuversepitchcity.jpeg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.whySlide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.whySlide .slideContent {
+  position: relative;
+  z-index: 1;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 3rem auto 0;
+}
+
+.whyCard {
+  padding: 2rem;
+  background: rgba(241, 91, 181, 0.1);
+  border: 3px solid #f15bb5;
+  box-shadow: 3px 3px 0px #000;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.whyIconSvg {
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(3px 3px 0px #000);
+}
+
+.whyIcon {
+  font-size: 3rem;
+  filter: grayscale(100%) contrast(200%);
+}
+
+.whyText {
+  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
+  color: #fee2f8;
+  line-height: 2;
+  text-shadow: 1px 1px 0px #000;
+  text-align: left;
+}
+
+/* Slide 5 & 6: Split Layout */
+.splitLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.videoPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.phoneMockup {
+  width: 280px;
+  height: 500px;
+  border: 8px solid #f15bb5;
+  border-radius: 30px;
+  background: rgba(241, 91, 181, 0.1);
+  box-shadow: 4px 4px 0px #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.phoneMockup::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 6px;
+  background: #f15bb5;
+  border-radius: 3px;
+}
+
+.mockupLabel {
+  font-size: 0.6rem;
+  color: #fee2f8;
+  text-shadow: 1px 1px 0px #000;
+}
+
+.contentSection {
+  text-align: left;
+}
+
+.stepsList {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.stepItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.stepBullet {
+  color: #f15bb5;
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+  text-shadow: 2px 2px 0px #000;
+}
+
+.stepText {
+  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
+  color: #fee2f8;
+  line-height: 2;
+  text-shadow: 1px 1px 0px #000;
+  margin: 0;
+}
+
+.evolutionList {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.evolutionItem {
+  padding: 1.5rem;
+  background: rgba(241, 91, 181, 0.1);
+  border: 3px solid #f15bb5;
+  box-shadow: 3px 3px 0px #000;
+}
+
+.evolutionStageTitle {
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  color: #f15bb5;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 0px #000;
+  line-height: 2;
+}
+
+.evolutionDescription {
+  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
+  color: #fee2f8;
+  line-height: 2;
+  text-shadow: 1px 1px 0px #000;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .splitLayout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .videoPlaceholder {
+    min-height: 300px;
+  }
+
+  .phoneMockup {
+    width: 220px;
+    height: 400px;
+  }
+
+  .contentSection {
+    text-align: center;
+  }
+
+  .stepItem {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* Slide 3: Gameplay */
+.gameplaySlide {
+  background-image: url('/gameplay.jpeg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.gameplaySlide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.gameplaySlide .slideContent {
+  position: relative;
+  z-index: 1;
+}
+
 /* Slide 2: Gameplay Loop */
 .gameplayLoop {
   display: flex;
@@ -259,6 +601,168 @@
   line-height: 2;
   margin: 0;
   text-shadow: 1px 1px 0px #000;
+}
+
+/* Slide 6: Business Model & Economy */
+.businessSlide {
+  background-image: url('/bussines.jpeg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.businessSlide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.businessContent {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 2rem 3rem;
+}
+
+.businessTitle {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: #f15bb5;
+  margin-bottom: 2rem;
+  text-shadow: 3px 3px 0px #000;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  align-self: flex-end;
+  text-align: right;
+  padding-right: 2rem;
+}
+
+.businessCardsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: 3rem;
+}
+
+@media (max-width: 768px) {
+  .businessContent {
+    align-items: center;
+    padding: 2rem;
+  }
+
+  .businessTitle {
+    align-self: center;
+    text-align: center;
+    padding-right: 0;
+  }
+
+  .businessCardsContainer {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Slide 7: Business Model & Economy */
+.businessModelGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.businessModelCard {
+  padding: 2.5rem 2rem;
+  background: rgba(254, 226, 248, 0.1);
+  border: 4px solid #f15bb5;
+  box-shadow: 4px 4px 0px #000;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+  border-radius: 20px;
+}
+
+.businessIcon {
+  font-size: 4rem;
+  filter: grayscale(100%) contrast(200%);
+  margin-bottom: 0.5rem;
+}
+
+.businessCardTitle {
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  color: #f15bb5;
+  text-shadow: 2px 2px 0px #000;
+  line-height: 2;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.businessCardDescription {
+  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
+  color: #fee2f8;
+  line-height: 2;
+  text-shadow: 1px 1px 0px #000;
+  margin: 0;
+}
+
+.feeLabel {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a4d2e;
+  color: white;
+  padding: 0.8rem 2rem;
+  border: 3px solid #000;
+  box-shadow: 3px 3px 0px #000;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-weight: bold;
+  text-shadow: 2px 2px 0px #000;
+  border-radius: 30px;
+}
+
+.futureBadge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #2e4c6d;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: 3px solid #000;
+  box-shadow: 2px 2px 0px #000;
+  font-size: 0.5rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 0px #000;
+  border-radius: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+  .businessModelGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .businessModelCard {
+    padding: 2rem 1.5rem;
+    margin-bottom: 2rem;
+  }
 }
 
 /* Slide 3: Evolution & Economy */
@@ -355,7 +859,7 @@
 }
 
 .economyCard {
-  padding: 1.5rem;
+  padding: 2.5rem 2rem;
   background: rgba(241, 91, 181, 0.1);
   border: 3px solid #f15bb5;
   box-shadow: 3px 3px 0px #000;
@@ -393,7 +897,69 @@
   color: #f15bb5;
 }
 
-/* Slide 4: Market Opportunity */
+/* Slide 8: Market Opportunity */
+.marketIntro {
+  font-size: clamp(0.6rem, 2vw, 0.9rem);
+  color: #fee2f8;
+  text-align: center;
+  margin-bottom: 3rem;
+  text-shadow: 2px 2px 0px #000;
+  line-height: 2;
+}
+
+.marketCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.marketCard {
+  padding: 2.5rem 2rem;
+  background: rgba(241, 91, 181, 0.1);
+  border: 4px solid #f15bb5;
+  box-shadow: 4px 4px 0px #000;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.marketCard:hover {
+  transform: translateY(-5px);
+}
+
+.marketAmount {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: #f15bb5;
+  font-weight: bold;
+  text-shadow: 4px 4px 0px #000;
+  line-height: 1;
+}
+
+.marketCardTitle {
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  color: #fee2f8;
+  text-shadow: 2px 2px 0px #000;
+  line-height: 2;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.marketCardDetail {
+  font-size: clamp(0.5rem, 1.5vw, 0.65rem);
+  color: #ffffff;
+  line-height: 2;
+  text-shadow: 1px 1px 0px #000;
+  margin: 0;
+  opacity: 0.9;
+}
+
 .marketGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -549,7 +1115,61 @@
   line-height: 1.5;
 }
 
-/* Slide 5: Team */
+/* Slide 9: Unified TAM Chart */
+.unifiedChart {
+  max-width: 700px;
+  margin: 2rem auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.unifiedSvg {
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  filter: drop-shadow(5px 5px 0px #000);
+}
+
+.chartText {
+  font-family: "Press Start 2P", monospace;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 768px) {
+  .unifiedChart {
+    max-width: 500px;
+  }
+
+  .unifiedSvg {
+    max-width: 500px;
+  }
+}
+
+/* Slide 9: Team */
+.teamSlide {
+  background-image: url('/team.jpeg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.teamSlide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.teamSlide .slideContent {
+  position: relative;
+  z-index: 1;
+}
+
 .teamGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -566,8 +1186,8 @@
 }
 
 .pixelAvatar {
-  width: 150px;
-  height: 150px;
+  width: 200px;
+  height: 200px;
   border: 4px solid #f15bb5;
   border-radius: 50%;
   background: linear-gradient(135deg, rgba(241, 91, 181, 0.3) 0%, rgba(254, 226, 248, 0.3) 100%);
@@ -576,6 +1196,13 @@
   justify-content: center;
   box-shadow: 4px 4px 0px #000;
   overflow: hidden;
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
 }
 
 .avatarPlaceholder {
@@ -616,7 +1243,30 @@
   text-shadow: 1px 1px 0px #000;
 }
 
-/* Slide 6: Roadmap */
+/* Slide 10: Roadmap */
+.roadmapSlide {
+  background-image: url('/roadmap.jpeg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.roadmapSlide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.roadmapSlide .slideContent {
+  position: relative;
+  z-index: 1;
+}
+
 .roadmapTimeline {
   max-width: 800px;
   margin: 3rem auto;
@@ -820,6 +1470,20 @@
 
   .marketGrid {
     grid-template-columns: 1fr;
+  }
+
+  .marketCardsGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .marketCard {
+    padding: 2rem 1.5rem;
+  }
+
+  .marketIntro {
+    font-size: 0.6rem;
+    margin-bottom: 2rem;
   }
 
   .teamGrid {

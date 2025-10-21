@@ -6,7 +6,7 @@ import styles from "./page.module.css";
 
 export default function PitchDeck() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const totalSlides = 6;
+  const totalSlides = 11;
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
@@ -22,168 +22,268 @@ export default function PitchDeck() {
 
   return (
     <div className={styles.pitchContainer}>
-      {/* Slide 1: Hero/Hook */}
+      {/* Slide 0: Hook */}
       <div
-        className={`${styles.slide} ${currentSlide === 0 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.hookSlide} ${currentSlide === 0 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
-          <h1 className={styles.mainTitle}>WAIFUVERSE</h1>
-          <p className={styles.tagline}>Charm. Bond. Evolve.</p>
+          <h1 className={styles.hookTitle}>When Tinder for otakus meets Pokémon Go</h1>
+          <p className={styles.hookTagline}>
+            Find her, charm her, make her real.
+          </p>
+        </div>
+      </div>
 
-          <div className={styles.heroDescription}>
-            <p className={styles.description}>
-              A Pokémon-Go-like experience where you discover, capture, and evolve geolocalized waifus
-            </p>
-          </div>
+      {/* Slide 1: Intro Image */}
+      <div
+        className={`${styles.slide} ${styles.introSlide} ${currentSlide === 1 ? styles.active : ""}`}
+      >
+        <div className={styles.introContent}>
+          <p className={styles.introText}>
+            You found her.<br />
+            You charmed her.<br />
+            She's with you now.<br />
+            <span className={styles.introHighlight}>Make her real.</span>
+          </p>
+        </div>
+      </div>
 
-          <div className={styles.evolutionMockup}>
-            <div className={styles.evolutionStage}>
-              <div className={styles.mockupBox}>
-                <div className={styles.pixelSprite}></div>
-              </div>
-              <span className={styles.stageLabel}>Pixel</span>
-            </div>
-            <div className={styles.arrow}>→</div>
-            <div className={styles.evolutionStage}>
-              <div className={styles.mockupBox}>
-                <div className={styles.illustrationSprite}></div>
-              </div>
-              <span className={styles.stageLabel}>Illustration</span>
-            </div>
-            <div className={styles.arrow}>→</div>
-            <div className={styles.evolutionStage}>
-              <div className={styles.mockupBox}>
-                <div className={styles.photoSprite}></div>
-              </div>
-              <span className={styles.stageLabel}>Photo Real</span>
-            </div>
-          </div>
+      {/* Slide 2: Why Waifuverse */}
+      <div
+        className={`${styles.slide} ${styles.whySlide} ${currentSlide === 2 ? styles.active : ""}`}
+      >
+        <div className={styles.slideContent}>
+          <h2 className={styles.slideTitle}>Why Waifuverse?</h2>
 
-          <div className={styles.features}>
-            <div className={styles.feature}>
-              <span className={styles.featureIcon}>📱</span>
-              <span>Mobile Android/iOS Miniapp</span>
+          <div className={styles.whyGrid}>
+            <div className={styles.whyCard}>
+              <svg viewBox="0 0 100 90" className={styles.whyIconSvg}>
+                {/* Pixel heart */}
+                <rect x="20" y="5" width="20" height="10" fill="#f15bb5" />
+                <rect x="60" y="5" width="20" height="10" fill="#f15bb5" />
+                <rect x="10" y="15" width="10" height="10" fill="#f15bb5" />
+                <rect x="20" y="15" width="20" height="10" fill="#fee2f8" />
+                <rect x="40" y="15" width="20" height="10" fill="#f15bb5" />
+                <rect x="60" y="15" width="20" height="10" fill="#fee2f8" />
+                <rect x="80" y="15" width="10" height="10" fill="#f15bb5" />
+                <rect x="10" y="25" width="10" height="10" fill="#f15bb5" />
+                <rect x="20" y="25" width="60" height="10" fill="#fee2f8" />
+                <rect x="80" y="25" width="10" height="10" fill="#f15bb5" />
+                <rect x="10" y="35" width="10" height="10" fill="#f15bb5" />
+                <rect x="20" y="35" width="60" height="10" fill="#fee2f8" />
+                <rect x="80" y="35" width="10" height="10" fill="#f15bb5" />
+                <rect x="10" y="45" width="10" height="10" fill="#f15bb5" />
+                <rect x="20" y="45" width="60" height="10" fill="#fee2f8" />
+                <rect x="80" y="45" width="10" height="10" fill="#f15bb5" />
+                <rect x="20" y="55" width="60" height="10" fill="#f15bb5" />
+                <rect x="30" y="65" width="40" height="10" fill="#f15bb5" />
+                <rect x="40" y="75" width="20" height="10" fill="#f15bb5" />
+              </svg>
+              <p className={styles.whyText}>
+                Many players don't chase raw power—they seek bond and dream of making her real.
+              </p>
             </div>
-            <div className={styles.feature}>
-              <span className={styles.featureIcon}>🗺️</span>
-              <span>GPS-Based Gameplay</span>
+
+            <div className={styles.whyCard}>
+              <svg viewBox="0 0 100 105" className={styles.whyIconSvg}>
+                {/* Pixel heart with map */}
+                {/* Outer pink heart */}
+                <rect x="25" y="5" width="10" height="10" fill="#000" />
+                <rect x="65" y="5" width="10" height="10" fill="#000" />
+                <rect x="15" y="15" width="10" height="10" fill="#000" />
+                <rect x="25" y="15" width="40" height="10" fill="#f15bb5" />
+                <rect x="75" y="15" width="10" height="10" fill="#000" />
+                <rect x="10" y="25" width="5" height="10" fill="#000" />
+                <rect x="15" y="25" width="70" height="10" fill="#f15bb5" />
+                <rect x="85" y="25" width="5" height="10" fill="#000" />
+                <rect x="5" y="35" width="5" height="10" fill="#000" />
+                <rect x="10" y="35" width="10" height="10" fill="#f15bb5" />
+                <rect x="20" y="35" width="60" height="10" fill="#fee2f8" />
+                <rect x="80" y="35" width="10" height="10" fill="#f15bb5" />
+                <rect x="90" y="35" width="5" height="10" fill="#000" />
+                <rect x="5" y="45" width="5" height="10" fill="#000" />
+                <rect x="10" y="45" width="10" height="10" fill="#f15bb5" />
+                <rect x="20" y="45" width="60" height="10" fill="#fee2f8" />
+                <rect x="80" y="45" width="10" height="10" fill="#f15bb5" />
+                <rect x="90" y="45" width="5" height="10" fill="#000" />
+                <rect x="10" y="55" width="5" height="10" fill="#000" />
+                <rect x="15" y="55" width="70" height="10" fill="#f15bb5" />
+                <rect x="85" y="55" width="5" height="10" fill="#000" />
+                <rect x="15" y="65" width="5" height="10" fill="#000" />
+                <rect x="20" y="65" width="60" height="10" fill="#f15bb5" />
+                <rect x="80" y="65" width="5" height="10" fill="#000" />
+                <rect x="25" y="75" width="5" height="5" fill="#000" />
+                <rect x="30" y="75" width="40" height="10" fill="#f15bb5" />
+                <rect x="70" y="75" width="5" height="5" fill="#000" />
+                <rect x="35" y="85" width="5" height="5" fill="#000" />
+                <rect x="40" y="85" width="20" height="10" fill="#f15bb5" />
+                <rect x="60" y="85" width="5" height="5" fill="#000" />
+                <rect x="45" y="95" width="10" height="5" fill="#000" />
+
+                {/* Map/location icon in center */}
+                <rect x="40" y="38" width="5" height="5" fill="#FDD835" />
+                <rect x="45" y="38" width="10" height="5" fill="#FFB300" />
+                <rect x="55" y="38" width="5" height="5" fill="#FDD835" />
+                <rect x="45" y="43" width="10" height="10" fill="#FDD835" />
+              </svg>
+              <p className={styles.whyText}>
+                The IRL map creates regional scarcity and opens the door to our virtual→real narrative.
+              </p>
             </div>
-            <div className={styles.feature}>
-              <span className={styles.featureIcon}>✨</span>
-              <span>Capture with Charms</span>
-            </div>
-            <div className={styles.feature}>
-              <span className={styles.featureIcon}>🎫</span>
-              <span>Optional NFT Ownership</span>
+
+            <div className={styles.whyCard}>
+              <svg viewBox="0 0 100 80" className={styles.whyIconSvg}>
+                {/* Pixel star */}
+                <rect x="45" y="0" width="10" height="8" fill="#000" />
+                <rect x="35" y="8" width="10" height="8" fill="#000" />
+                <rect x="45" y="8" width="10" height="8" fill="#FDD835" />
+                <rect x="55" y="8" width="10" height="8" fill="#000" />
+                <rect x="25" y="16" width="10" height="8" fill="#000" />
+                <rect x="35" y="16" width="10" height="8" fill="#FFF9C4" />
+                <rect x="45" y="16" width="10" height="8" fill="#FDD835" />
+                <rect x="55" y="16" width="10" height="8" fill="#FFF9C4" />
+                <rect x="65" y="16" width="10" height="8" fill="#000" />
+                <rect x="0" y="24" width="10" height="8" fill="#000" />
+                <rect x="10" y="24" width="15" height="8" fill="#FFF9C4" />
+                <rect x="25" y="24" width="10" height="8" fill="#FDD835" />
+                <rect x="35" y="24" width="30" height="8" fill="#FFF9C4" />
+                <rect x="65" y="24" width="10" height="8" fill="#FDD835" />
+                <rect x="75" y="24" width="15" height="8" fill="#FFF9C4" />
+                <rect x="90" y="24" width="10" height="8" fill="#000" />
+                <rect x="10" y="32" width="10" height="8" fill="#000" />
+                <rect x="20" y="32" width="60" height="8" fill="#FDD835" />
+                <rect x="80" y="32" width="10" height="8" fill="#000" />
+                <rect x="25" y="40" width="10" height="8" fill="#000" />
+                <rect x="35" y="40" width="30" height="8" fill="#FDD835" />
+                <rect x="65" y="40" width="10" height="8" fill="#000" />
+                <rect x="35" y="48" width="10" height="8" fill="#000" />
+                <rect x="45" y="48" width="10" height="8" fill="#FDD835" />
+                <rect x="55" y="48" width="10" height="8" fill="#000" />
+                <rect x="45" y="56" width="10" height="8" fill="#000" />
+              </svg>
+              <p className={styles.whyText}>
+                The visual evolution (pixel → illustration → photo) isn't just a mechanic; it's an emotional progression.
+              </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Slide 2: Gameplay Loop */}
+      {/* Slide 3: Gameplay */}
       <div
-        className={`${styles.slide} ${currentSlide === 1 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.gameplaySlide} ${currentSlide === 3 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
-          <h2 className={styles.slideTitle}>How to Play</h2>
-          <p className={styles.subtitle}>Game Loop in 4 Steps</p>
+          <h2 className={styles.slideTitle}>Gameplay</h2>
+        </div>
+      </div>
 
-          <div className={styles.gameplayLoop}>
-            <div className={styles.loopStep}>
-              <div className={styles.stepNumber}>1</div>
-              <h3 className={styles.stepTitle}>Explore</h3>
-              <p className={styles.stepDescription}>
-                Discover waifus on your local map as you explore your surroundings
-              </p>
+      {/* Slide 4: Find her, charm her */}
+      <div
+        className={`${styles.slide} ${styles.defaultBgSlide} ${currentSlide === 4 ? styles.active : ""}`}
+      >
+        <div className={styles.slideContent}>
+          <div className={styles.splitLayout}>
+            <div className={styles.videoPlaceholder}>
+              <div className={styles.phoneMockup}>
+                <span className={styles.mockupLabel}>Video/Image</span>
+              </div>
             </div>
 
-            <div className={styles.loopArrow}>→</div>
+            <div className={styles.contentSection}>
+              <h2 className={styles.slideTitle}>Find her, charm her</h2>
 
-            <div className={styles.loopStep}>
-              <div className={styles.stepNumber}>2</div>
-              <h3 className={styles.stepTitle}>Charm</h3>
-              <p className={styles.stepDescription}>
-                Use charms to capture and enchant waifus you encounter
-              </p>
+              <div className={styles.stepsList}>
+                <div className={styles.stepItem}>
+                  <div className={styles.stepBullet}>•</div>
+                  <p className={styles.stepText}>
+                    Discover waifus on your local map as you explore.
+                  </p>
+                </div>
+
+                <div className={styles.stepItem}>
+                  <div className={styles.stepBullet}>•</div>
+                  <p className={styles.stepText}>
+                    Use charms to capture & enchant the ones you encounter.
+                  </p>
+                </div>
+
+                <div className={styles.stepItem}>
+                  <div className={styles.stepBullet}>•</div>
+                  <p className={styles.stepText}>
+                    Build affinity through short, daily interactions and care.
+                  </p>
+                </div>
+
+                <div className={styles.stepItem}>
+                  <div className={styles.stepBullet}>•</div>
+                  <p className={styles.stepText}>
+                    Before 7 days make a bond with your waifu creating she as a NFT or she will leave.
+                  </p>
+                </div>
+              </div>
             </div>
-
-            <div className={styles.loopArrow}>→</div>
-
-            <div className={styles.loopStep}>
-              <div className={styles.stepNumber}>3</div>
-              <h3 className={styles.stepTitle}>Bond</h3>
-              <p className={styles.stepDescription}>
-                Build affinity through 7 days of light care and interaction
-              </p>
-            </div>
-
-            <div className={styles.loopArrow}>→</div>
-
-            <div className={styles.loopStep}>
-              <div className={styles.stepNumber}>4</div>
-              <h3 className={styles.stepTitle}>Evolve</h3>
-              <p className={styles.stepDescription}>
-                Progress your waifu from pixel to photo-realistic form
-              </p>
-            </div>
-          </div>
-
-          <div className={styles.note}>
-            <p>v0: Capture and collection playable. Evolution shown as mock-up.</p>
           </div>
         </div>
       </div>
 
-      {/* Slide 3: Evolution & Economy */}
+      {/* Slide 5: Make her real */}
       <div
-        className={`${styles.slide} ${currentSlide === 2 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.defaultBgSlide} ${currentSlide === 5 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
-          <h2 className={styles.slideTitle}>Evolution & Economy</h2>
-
-          <div className={styles.evolutionShowcase}>
-            <div className={styles.showcaseStage}>
-              <div className={styles.showcaseBox}>
-                <div className={styles.pixelShowcase}></div>
-              </div>
-              <div className={styles.showcaseInfo}>
-                <h3>Pixel Form</h3>
-                <p>Initial capture state</p>
-                <span className={styles.progressLabel}>Affinity: 0%</span>
+          <div className={styles.splitLayout}>
+            <div className={styles.videoPlaceholder}>
+              <div className={styles.phoneMockup}>
+                <span className={styles.mockupLabel}>Video/Image</span>
               </div>
             </div>
 
-            <div className={styles.showcaseStage}>
-              <div className={styles.showcaseBox}>
-                <div className={styles.illustrationShowcase}></div>
-              </div>
-              <div className={styles.showcaseInfo}>
-                <h3>Illustration</h3>
-                <p>Mid-tier evolution</p>
-                <span className={styles.progressLabel}>Affinity: 50%</span>
-              </div>
-            </div>
+            <div className={styles.contentSection}>
+              <h2 className={styles.slideTitle}>Make her real</h2>
 
-            <div className={styles.showcaseStage}>
-              <div className={styles.showcaseBox}>
-                <div className={styles.photoShowcase}></div>
-              </div>
-              <div className={styles.showcaseInfo}>
-                <h3>Photo Real</h3>
-                <p>Maximum bond achieved</p>
-                <span className={styles.progressLabel}>Affinity: 100%</span>
+              <div className={styles.evolutionList}>
+                <div className={styles.evolutionItem}>
+                  <h3 className={styles.evolutionStageTitle}>Pixel</h3>
+                  <p className={styles.evolutionDescription}>
+                    Core identity, basic features.
+                  </p>
+                </div>
+
+                <div className={styles.evolutionItem}>
+                  <h3 className={styles.evolutionStageTitle}>Illustration</h3>
+                  <p className={styles.evolutionDescription}>
+                    Richer expressions, advanced interactions.
+                  </p>
+                </div>
+
+                <div className={styles.evolutionItem}>
+                  <h3 className={styles.evolutionStageTitle}>Photoreal</h3>
+                  <p className={styles.evolutionDescription}>
+                    Ultimate presence + AI chat.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
-          <div className={styles.economyGrid}>
+      {/* Slide 6: Business Model & Economy */}
+      <div
+        className={`${styles.slide} ${styles.businessSlide} ${currentSlide === 6 ? styles.active : ""}`}
+      >
+        <div className={styles.businessContent}>
+          <h2 className={styles.businessTitle}>Business Model & Economy</h2>
+
+          <div className={styles.businessCardsContainer}>
             <div className={styles.economyCard}>
               <h3>Revenue Streams</h3>
               <ul>
                 <li>NFT Minting (after 7 days)</li>
                 <li>Evolution Payments</li>
                 <li>Charm Purchases</li>
-                <li>Secondary Market Royalties</li>
+                <li>Secondary Market Royalties (5% fee)</li>
               </ul>
             </div>
 
@@ -200,88 +300,32 @@ export default function PitchDeck() {
         </div>
       </div>
 
-      {/* Slide 4: Market Opportunity */}
+      {/* Slide 7: Market Opportunity */}
       <div
-        className={`${styles.slide} ${currentSlide === 3 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.defaultBgSlide} ${currentSlide === 7 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
           <h2 className={styles.slideTitle}>Market Opportunity</h2>
 
-          <div className={styles.marketGrid}>
-            <div className={styles.chartContainer}>
-              <h3 className={styles.chartTitle}>Gacha Gaming Market</h3>
-              <div className={styles.donutChart}>
-                <svg viewBox="0 0 200 200" className={styles.chartSvg}>
-                  {/* Background circle */}
-                  <circle
-                    cx="100"
-                    cy="100"
-                    r="70"
-                    fill="none"
-                    stroke="#fee2f8"
-                    strokeWidth="40"
-                  />
-                  {/* Waifu/Anime segment (60% of circle) */}
-                  <circle
-                    cx="100"
-                    cy="100"
-                    r="70"
-                    fill="none"
-                    stroke="#f15bb5"
-                    strokeWidth="40"
-                    strokeDasharray="263 440"
-                    strokeDashoffset="0"
-                    transform="rotate(-90 100 100)"
-                  />
-                  {/* Center text */}
-                  <text
-                    x="100"
-                    y="95"
-                    textAnchor="middle"
-                    className={styles.chartCenterText}
-                    fontSize="24"
-                    fontWeight="bold"
-                    fill="#f15bb5"
-                  >
-                    $20B
-                  </text>
-                  <text
-                    x="100"
-                    y="110"
-                    textAnchor="middle"
-                    className={styles.chartCenterSubtext}
-                    fontSize="10"
-                    fill="#666"
-                  >
-                    Annual
-                  </text>
-                </svg>
-                <div className={styles.chartLegend}>
-                  <div className={styles.legendItem}>
-                    <div className={styles.legendColor} style={{ background: '#f15bb5' }}></div>
-                    <span>Waifu/Anime: $12B (60%)</span>
-                  </div>
-                  <div className={styles.legendItem}>
-                    <div className={styles.legendColor} style={{ background: '#fee2f8' }}></div>
-                    <span>Other Gacha: $8B (40%)</span>
-                  </div>
-                </div>
-              </div>
+          <p className={styles.marketIntro}>Waifuverse sits at the intersection of 3 massive markets</p>
+
+          <div className={styles.marketCardsGrid}>
+            <div className={styles.marketCard}>
+              <div className={styles.marketAmount}>$20B</div>
+              <h3 className={styles.marketCardTitle}>Gacha Gaming</h3>
+              <p className={styles.marketCardDetail}>$12B Waifu/Anime focused (60%)</p>
             </div>
 
-            <div className={styles.chartContainer}>
-              <h3 className={styles.chartTitle}>AI Companions & Dating</h3>
-              <div className={styles.barChart}>
-                <div className={styles.barWrapper}>
-                  <div className={styles.bar} style={{ height: '80%' }}>
-                    <span className={styles.barLabel}>$5B</span>
-                  </div>
-                  <span className={styles.barXLabel}>Annual Revenue</span>
-                </div>
-              </div>
-              <p className={styles.chartNote}>
-                Growing market for AI-powered relationship experiences
-              </p>
+            <div className={styles.marketCard}>
+              <div className={styles.marketAmount}>$1.3B</div>
+              <h3 className={styles.marketCardTitle}>Pokémon GO-like</h3>
+              <p className={styles.marketCardDetail}>Location-based AR gaming</p>
+            </div>
+
+            <div className={styles.marketCard}>
+              <div className={styles.marketAmount}>$5B</div>
+              <h3 className={styles.marketCardTitle}>AI Companions</h3>
+              <p className={styles.marketCardDetail}>AI-powered relationships</p>
             </div>
           </div>
 
@@ -297,9 +341,44 @@ export default function PitchDeck() {
         </div>
       </div>
 
-      {/* Slide 5: Team */}
+      {/* Slide 8: Market Opportunity 2 - Visual */}
       <div
-        className={`${styles.slide} ${currentSlide === 4 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.defaultBgSlide} ${currentSlide === 8 ? styles.active : ""}`}
+      >
+        <div className={styles.slideContent}>
+          <h2 className={styles.slideTitle}>Total Addressable Market</h2>
+
+          <div className={styles.unifiedChart}>
+            <svg viewBox="0 0 700 450" className={styles.unifiedSvg}>
+              {/* Main TAM box */}
+              <rect x="40" y="40" width="620" height="320" fill="none" stroke="#f15bb5" strokeWidth="5" />
+
+              {/* Gacha section - 66% */}
+              <rect x="40" y="40" width="409" height="320" fill="#f15bb5" opacity="0.3" />
+              <text x="245" y="175" textAnchor="middle" fill="#fff" fontSize="48" fontWeight="bold" className={styles.chartText}>$12B</text>
+              <text x="245" y="210" textAnchor="middle" fill="#fff" fontSize="18" className={styles.chartText}>Waifu/Anime</text>
+              <text x="245" y="235" textAnchor="middle" fill="#fff" fontSize="18" className={styles.chartText}>Gacha</text>
+
+              {/* AI section - 27% */}
+              <rect x="449" y="40" width="211" height="160" fill="#9d4edd" opacity="0.4" />
+              <text x="555" y="105" textAnchor="middle" fill="#fff" fontSize="36" fontWeight="bold" className={styles.chartText}>$5B</text>
+              <text x="555" y="135" textAnchor="middle" fill="#fff" fontSize="16" className={styles.chartText}>AI Companions</text>
+
+              {/* AR section - 7% */}
+              <rect x="449" y="200" width="211" height="160" fill="#fee2f8" opacity="0.5" />
+              <text x="555" y="265" textAnchor="middle" fill="#333" fontSize="30" fontWeight="bold" className={styles.chartText}>$1.3B</text>
+              <text x="555" y="295" textAnchor="middle" fill="#333" fontSize="14" className={styles.chartText}>Pokémon GO-like</text>
+
+              {/* Total label */}
+              <text x="350" y="400" textAnchor="middle" fill="#f15bb5" fontSize="36" fontWeight="bold" className={styles.chartText}>TAM: $18.3B</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      {/* Slide 9: Team */}
+      <div
+        className={`${styles.slide} ${styles.teamSlide} ${currentSlide === 9 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
           <h2 className={styles.slideTitle}>Team</h2>
@@ -307,7 +386,7 @@ export default function PitchDeck() {
           <div className={styles.teamGrid}>
             <div className={styles.teamMember}>
               <div className={styles.pixelAvatar}>
-                <div className={styles.avatarPlaceholder}>LF</div>
+                <img src="/lordfilipo.jpg" alt="lordfilipo" className={styles.avatarImage} />
               </div>
               <h3 className={styles.memberName}>lordfilipo</h3>
               <p className={styles.memberRole}>Co-Founder</p>
@@ -315,22 +394,18 @@ export default function PitchDeck() {
 
             <div className={styles.teamMember}>
               <div className={styles.pixelAvatar}>
-                <div className={styles.avatarPlaceholder}>LA</div>
+                <img src="/lautaro.png" alt="lautaro" className={styles.avatarImage} />
               </div>
               <h3 className={styles.memberName}>lautaro</h3>
               <p className={styles.memberRole}>Co-Founder</p>
             </div>
           </div>
-
-          <div className={styles.teamNote}>
-            <p>Building the future of location-based waifu experiences</p>
-          </div>
         </div>
       </div>
 
-      {/* Slide 6: Roadmap */}
+      {/* Slide 10: Roadmap */}
       <div
-        className={`${styles.slide} ${currentSlide === 5 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.roadmapSlide} ${currentSlide === 10 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
           <h2 className={styles.slideTitle}>Roadmap</h2>
