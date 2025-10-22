@@ -86,12 +86,19 @@ async function initializeSpawnsIfNeeded() {
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   // Initialize spawns on first request
   await initializeSpawnsIfNeeded();
 
-  // Return only active spawns (within time window and have supply left)
-  const activeSpawns = await db.getActiveSpawns();
+  // Check if the request wants all spawns or just active ones
+  const { searchParams } = new URL(request.url);
+  const includeInactive = searchParams.get('includeInactive') === 'true';
 
-  return NextResponse.json(activeSpawns);
+  // Return only active spawns by default (for map view)
+  // or all spawns if includeInactive=true (for collection view)
+  const spawns = includeInactive
+    ? await db.getSpawns()
+    : await db.getActiveSpawns();
+
+  return NextResponse.json(spawns);
 }

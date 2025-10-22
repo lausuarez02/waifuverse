@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/8bit/button";
 import { haversineDistance, formatDistance } from "@/lib/geo";
-import { isCaptured } from "@/lib/store";
+import { getCaptured } from "@/lib/store";
 import styles from "./page.module.css";
 
 // Dynamic import to avoid SSR issues with Leaflet
@@ -33,6 +33,7 @@ export default function MapPage() {
   const [nearestSpawn, setNearestSpawn] = useState<{spawn: Spawn, distance: number} | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
   const [showWaifuList, setShowWaifuList] = useState(false);
+  const [capturedIds, setCapturedIds] = useState<Set<string>>(new Set());
 
   // Fetch spawns
   useEffect(() => {
@@ -40,6 +41,40 @@ export default function MapPage() {
       .then(res => res.json())
       .then(data => setSpawns(data))
       .catch(err => console.error('Failed to fetch spawns:', err));
+  }, []);
+
+  // Load captures from database and sync with localStorage
+  useEffect(() => {
+    async function loadCaptures() {
+      try {
+        const token = localStorage.getItem('fc_auth_token');
+        if (token) {
+          const res = await fetch('/api/capture', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (res.ok) {
+            const data = await res.json() as {
+              captures: Array<{ waifuId: string; capturedAt: string }>
+            };
+            // Store captured IDs in state
+            setCapturedIds(new Set(data.captures.map(c => c.waifuId)));
+          } else {
+            // Fallback to localStorage if not authenticated
+            setCapturedIds(new Set(getCaptured().map(c => c.id)));
+          }
+        } else {
+          // No token - use localStorage
+          setCapturedIds(new Set(getCaptured().map(c => c.id)));
+        }
+      } catch (err) {
+        console.error('Failed to load captures:', err);
+        // Fallback to localStorage on error
+        setCapturedIds(new Set(getCaptured().map(c => c.id)));
+      }
+    }
+
+    loadCaptures();
   }, []);
 
   // Get user location
@@ -83,9 +118,13 @@ export default function MapPage() {
     };
 
     // Request permission for iOS 13+
-    if (typeof (DeviceOrientationEvent as any).requestPermission === 'function') {
-      (DeviceOrientationEvent as any).requestPermission()
-        .then((permissionState: string) => {
+    const DeviceOrientationEventTyped = DeviceOrientationEvent as unknown as {
+      requestPermission?: () => Promise<'granted' | 'denied'>;
+    };
+
+    if (typeof DeviceOrientationEventTyped.requestPermission === 'function') {
+      DeviceOrientationEventTyped.requestPermission()
+        .then((permissionState) => {
           if (permissionState === 'granted') {
             window.addEventListener('deviceorientation', handleOrientation);
           }
@@ -106,7 +145,7 @@ export default function MapPage() {
     if (!userLocation || spawns.length === 0) return;
 
     const distances = spawns
-      .filter(spawn => !isCaptured(spawn.id))
+      .filter(spawn => !capturedIds.has(spawn.id))
       .map(spawn => ({
         spawn,
         distance: haversineDistance(
@@ -121,7 +160,7 @@ export default function MapPage() {
     if (distances.length > 0) {
       setNearestSpawn(distances[0]);
     }
-  }, [userLocation, spawns]);
+  }, [userLocation, spawns, capturedIds]);
 
   return (
     <div className={styles.fullscreenContainer}>
@@ -166,7 +205,7 @@ export default function MapPage() {
                   spawn.lat,
                   spawn.lng
                 );
-                const captured = isCaptured(spawn.id);
+                const captured = capturedIds.has(spawn.id);
                 return {
                   id: spawn.id,
                   position: [spawn.lat, spawn.lng] as [number, number],
@@ -222,7 +261,7 @@ export default function MapPage() {
                       spawn.lat,
                       spawn.lng
                     );
-                    const captured = isCaptured(spawn.id);
+                    const captured = capturedIds.has(spawn.id);
                     const inRange = distance <= spawn.radius;
 
                     return (

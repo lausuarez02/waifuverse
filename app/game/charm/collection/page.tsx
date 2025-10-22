@@ -75,19 +75,18 @@ export default function CollectionPage() {
 
             // Transform DB captures to CapturedWaifu format
             // We need to get the spawn data to fill in name, emoji, capturedImg
-            const spawnsRes = await fetch('/api/spawns');
+            // IMPORTANT: Include inactive spawns so captured waifus always display
+            const spawnsRes = await fetch('/api/spawns?includeInactive=true');
             if (spawnsRes.ok) {
-              const spawnsData = await spawnsRes.json() as {
-                spawns: Array<{
-                  id: string;
-                  name: string;
-                  emoji: string;
-                  img: string;
-                  capturedImg: string;
-                }>
-              };
+              const spawnsData = await spawnsRes.json() as Array<{
+                id: string;
+                name: string;
+                emoji: string;
+                img: string;
+                capturedImg: string;
+              }>;
               const spawnsMap = new Map(
-                spawnsData.spawns.map(s => [s.id, s])
+                spawnsData.map(s => [s.id, s])
               );
 
               const dbCaptures: CapturedWaifu[] = capturesData.captures.map(c => {
