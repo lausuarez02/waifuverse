@@ -27,7 +27,7 @@ async function initializeSpawnsIfNeeded() {
         spawn_start: now.toISOString(),
         spawn_end: sevenDaysLater.toISOString(),
         price: "0.001", // 0.001 ETH
-        contract_token_id: 1 // Contract uses ID 1 for Sakura
+        contract_token_id: 0 // Contract uses ID 0 for Sakura (0-indexed)
       },
       {
         id: "w2",
@@ -44,7 +44,7 @@ async function initializeSpawnsIfNeeded() {
         spawn_start: now.toISOString(),
         spawn_end: sevenDaysLater.toISOString(),
         price: "0.002",
-        contract_token_id: 2 // Contract uses ID 2 for Luna
+        contract_token_id: 1 // Contract uses ID 1 for Luna (0-indexed)
       },
       {
         id: "w3",
@@ -61,7 +61,7 @@ async function initializeSpawnsIfNeeded() {
         spawn_start: now.toISOString(),
         spawn_end: sevenDaysLater.toISOString(),
         price: "0.005",
-        contract_token_id: 3 // Contract uses ID 3 for Yuki
+        contract_token_id: 2 // Contract uses ID 2 for Yuki (0-indexed)
       },
       {
         id: "w4",
@@ -78,7 +78,7 @@ async function initializeSpawnsIfNeeded() {
         spawn_start: now.toISOString(),
         spawn_end: sevenDaysLater.toISOString(),
         price: "0.001",
-        contract_token_id: 4 // Contract uses ID 4 for Hana
+        contract_token_id: 3 // Contract uses ID 3 for Hana (0-indexed)
       }
     ];
 

@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { sdk } from "@farcaster/miniapp-sdk";
 import { Button } from "@/components/ui/8bit/button";
+import { IntroVideo } from "@/components/IntroVideo";
 import styles from "./page.module.css";
 
 interface UserData {
@@ -17,10 +18,19 @@ export default function GameDashboard() {
   const [userData, setUserData] = useState<UserData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showIntro, setShowIntro] = useState(true);
+  const [introWatched, setIntroWatched] = useState(false);
 
   // Check for existing token on mount and tell SDK app is ready
   useEffect(() => {
     async function initializeApp() {
+      // Check if intro was already watched this session
+      const introSeen = sessionStorage.getItem('intro_watched');
+      if (introSeen) {
+        setShowIntro(false);
+        setIntroWatched(true);
+      }
+
       // Tell Farcaster SDK that the app is ready to display
       try {
         await sdk.actions.ready();
@@ -103,6 +113,17 @@ export default function GameDashboard() {
     setToken(null);
     setUserData(null);
     localStorage.removeItem('fc_auth_token');
+  }
+
+  function handleIntroComplete() {
+    setShowIntro(false);
+    setIntroWatched(true);
+    sessionStorage.setItem('intro_watched', 'true');
+  }
+
+  // Show intro video on first visit
+  if (showIntro && !introWatched) {
+    return <IntroVideo onComplete={handleIntroComplete} />;
   }
 
   // Show sign-in screen if not authenticated

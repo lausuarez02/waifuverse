@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Source_Code_Pro, Press_Start_2P } from "next/font/google";
 import { SafeArea } from "@coinbase/onchainkit/minikit";
+import { Toaster } from "sonner";
 import { minikitConfig } from "../minikit.config";
 import { RootProvider } from "./rootProvider";
 import "./globals.css";
@@ -51,6 +52,7 @@ export default function RootLayout({
       <html lang="en">
         <body className={`${inter.variable} ${sourceCodePro.variable} ${pressStart2P.variable}`}>
           <SafeArea>{children}</SafeArea>
+          <Toaster position="top-center" richColors />
         </body>
       </html>
     </RootProvider>

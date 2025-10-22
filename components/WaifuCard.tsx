@@ -17,6 +17,7 @@ interface WaifuCardProps {
   captured?: boolean;
   onClick?: () => void;
   onMint?: () => void;
+  onChat?: () => void;
   minted?: boolean;
   mintable?: boolean; // Can this waifu be minted?
 }
@@ -39,6 +40,7 @@ export function WaifuCard({
   captured = false,
   onClick,
   onMint,
+  onChat,
   minted = false,
   mintable = false,
 }: WaifuCardProps) {
@@ -140,7 +142,20 @@ export function WaifuCard({
           </button>
         )}
 
-        {minted && (
+        {/* Chat Button for Minted Waifus */}
+        {minted && onChat && (
+          <button
+            className={styles.chatButton}
+            onClick={(e) => {
+              e.stopPropagation();
+              onChat();
+            }}
+          >
+            💬 CHAT
+          </button>
+        )}
+
+        {minted && !onChat && (
           <div className={styles.mintedBadge}>
             ✓ MINTED
           </div>

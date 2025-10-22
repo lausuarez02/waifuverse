@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAccount, useWriteContract, useWaitForTransactionReceipt } from "wagmi";
 import { parseEther } from "viem";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/8bit/button";
 import { WaifuCard } from "@/components/WaifuCard";
 import { getCaptured, type CapturedWaifu } from "@/lib/store";
@@ -231,19 +232,62 @@ export default function CollectionPage() {
 
   // Handle transaction success
   useEffect(() => {
-    if (isSuccess && mintingWaifuId) {
+    if (isSuccess && mintingWaifuId && hash) {
       console.log('✅ Mint successful! TX Hash:', hash);
-      alert(`NFT Minted Successfully! 🎉\n\nTransaction: ${hash}\n\nView on BaseScan: https://basescan.org/tx/${hash}`);
-      setMinted(prev => new Set([...prev, mintingWaifuId]));
+
+      const waifuName = captured.find(w => w.id === mintingWaifuId)?.name || 'Waifu';
+
+      // Show success toast
+      toast.success(`${waifuName} Minted! 🎉`, {
+        description: 'Now you can chat with your waifu!',
+        duration: 5000,
+        action: {
+          label: 'View on BaseScan',
+          onClick: () => window.open(`https://basescan.org/tx/${hash}`, '_blank')
+        }
+      });
+
+      // Save mint to database
+      const token = localStorage.getItem('fc_auth_token');
+      if (token) {
+        fetch('/api/save-mint', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            waifuId: mintingWaifuId,
+            txHash: hash,
+            tokenId: null // We don't have tokenId yet, could parse from event logs
+          })
+        }).then(res => {
+          if (res.ok) {
+            console.log('Mint saved to database');
+            setMinted(prev => new Set([...prev, mintingWaifuId]));
+          }
+        }).catch(err => {
+          console.error('Failed to save mint to DB:', err);
+          // Still mark as minted in UI
+          setMinted(prev => new Set([...prev, mintingWaifuId]));
+        });
+      } else {
+        // No auth token, just mark as minted in UI
+        setMinted(prev => new Set([...prev, mintingWaifuId]));
+      }
+
       setMintingWaifuId(null);
     }
-  }, [isSuccess, hash, mintingWaifuId]);
+  }, [isSuccess, hash, mintingWaifuId, captured]);
 
   // Handle transaction error
   useEffect(() => {
     if (writeError) {
       console.error('Contract write error:', writeError);
-      alert('Transaction failed: ' + writeError.message);
+      toast.error('Mint Failed', {
+        description: writeError.message,
+        duration: 5000
+      });
       setMintingWaifuId(null);
     }
   }, [writeError]);
@@ -314,6 +358,12 @@ export default function CollectionPage() {
                   mintable={!isMinting && !isMinted}
                   minted={isMinted}
                   onMint={() => handleMint(waifu.id)}
+                  onChat={() => {
+                    // TODO: Implement chat functionality
+                    toast.info('Chat feature coming soon! 💬', {
+                      description: `Start a conversation with ${waifu.name}`
+                    });
+                  }}
                 />
               );
             })}

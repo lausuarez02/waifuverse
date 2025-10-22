@@ -200,6 +200,31 @@
   transform: scale(0.98);
 }
 
+.chatButton {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 1rem;
+  font-family: var(--font-press-start), monospace;
+  font-size: 0.7rem;
+  color: #fff;
+  background: linear-gradient(180deg, #ff69b4, #ff1493);
+  border: 3px solid #ff69b4;
+  cursor: pointer;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+  box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+}
+
+.chatButton:hover {
+  background: linear-gradient(180deg, #ff1493, #ff69b4);
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 105, 180, 0.8);
+}
+
+.chatButton:active {
+  transform: scale(0.98);
+}
+
 .mintedBadge {
   width: 100%;
   padding: 0.75rem;
