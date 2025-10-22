@@ -28,6 +28,7 @@ interface Spawn {
 export default function MapPage() {
   const router = useRouter();
   const [userLocation, setUserLocation] = useState<{lat: number, lng: number} | null>(null);
+  const [heading, setHeading] = useState<number>(0); // Device compass heading
   const [spawns, setSpawns] = useState<Spawn[]>([]);
   const [nearestSpawn, setNearestSpawn] = useState<{spawn: Spawn, distance: number} | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
@@ -67,6 +68,37 @@ export default function MapPage() {
     );
 
     return () => navigator.geolocation.clearWatch(watchId);
+  }, []);
+
+  // Get device orientation (compass)
+  useEffect(() => {
+    const handleOrientation = (event: DeviceOrientationEvent) => {
+      if (event.alpha !== null) {
+        // alpha is the compass heading (0-360 degrees)
+        // We need to invert it because CSS rotate goes clockwise, but compass goes counter-clockwise
+        // Also, 0 degrees should point North (up)
+        const compassHeading = 360 - event.alpha;
+        setHeading(compassHeading);
+      }
+    };
+
+    // Request permission for iOS 13+
+    if (typeof (DeviceOrientationEvent as any).requestPermission === 'function') {
+      (DeviceOrientationEvent as any).requestPermission()
+        .then((permissionState: string) => {
+          if (permissionState === 'granted') {
+            window.addEventListener('deviceorientation', handleOrientation);
+          }
+        })
+        .catch(console.error);
+    } else {
+      // Non-iOS or older devices
+      window.addEventListener('deviceorientation', handleOrientation);
+    }
+
+    return () => {
+      window.removeEventListener('deviceorientation', handleOrientation);
+    };
   }, []);
 
   // Calculate nearest spawn
@@ -126,6 +158,7 @@ export default function MapPage() {
             <PixelMap
               center={[userLocation.lat, userLocation.lng]}
               zoom={14}
+              heading={heading}
               markers={spawns.map(spawn => {
                 const distance = haversineDistance(
                   userLocation.lat,

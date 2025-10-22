@@ -8,6 +8,7 @@ import * as React from "react";
 interface PixelMapProps {
   center: [number, number];
   zoom?: number;
+  heading?: number; // Device compass heading in degrees
   markers?: Array<{
     id: string;
     position: [number, number];
@@ -53,23 +54,47 @@ function createWaifuSpriteIcon(spriteUrl: string, inRange?: boolean, captured?: 
   });
 }
 
-// Simplified player icon - no animation
-function createPlayerIcon() {
+// Player icon with directional arrow
+function createPlayerIcon(heading: number = 0) {
   return L.divIcon({
     html: `
       <div style="
-        width: 20px;
-        height: 20px;
-        background: #f15bb5;
-        border: 3px solid #fff;
-        border-radius: 50%;
-        box-shadow: 0 0 15px rgba(241, 91, 181, 0.8);
+        width: 40px;
+        height: 40px;
+        position: relative;
         pointer-events: none;
-      "></div>
+      ">
+        <!-- Circle base -->
+        <div style="
+          position: absolute;
+          top: 10px;
+          left: 10px;
+          width: 20px;
+          height: 20px;
+          background: #f15bb5;
+          border: 3px solid #fff;
+          border-radius: 50%;
+          box-shadow: 0 0 15px rgba(241, 91, 181, 0.8);
+        "></div>
+        <!-- Direction arrow -->
+        <div style="
+          position: absolute;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%) rotate(${heading}deg);
+          transform-origin: center 20px;
+          width: 0;
+          height: 0;
+          border-left: 6px solid transparent;
+          border-right: 6px solid transparent;
+          border-bottom: 12px solid #fff;
+          filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8));
+        "></div>
+      </div>
     `,
     className: '',
-    iconSize: [20, 20],
-    iconAnchor: [10, 10],
+    iconSize: [40, 40],
+    iconAnchor: [20, 20],
   });
 }
 
@@ -98,6 +123,7 @@ function UpdatePlayerPosition({ center }: { center: [number, number] }) {
 export default function PixelMap({
   center,
   zoom = 15,
+  heading = 0,
   markers = [],
   className = "",
 }: PixelMapProps) {
@@ -169,8 +195,8 @@ export default function PixelMap({
 
         {/* Removed decorative objects for better performance */}
 
-        {/* Player marker */}
-        <Marker position={center} icon={createPlayerIcon()} />
+        {/* Player marker with directional arrow */}
+        <Marker position={center} icon={createPlayerIcon(heading)} key={`player-${heading}`} />
 
         {/* Waifu markers - using actual 8-bit sprites */}
         {markers.map((marker) => (
