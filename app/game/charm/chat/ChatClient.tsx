@@ -231,14 +231,16 @@ export default function ChatClient() {
           onChange={(e) => setInput(e.target.value)}
           placeholder={waifu ? `Message ${waifu.name}...` : "Message..."}
           disabled={isLoading}
+          className={styles.chatInput}
         />
-        <button
+        <Button
           type="submit"
           disabled={isLoading || !input.trim()}
+          size="icon"
           className={styles.sendButton}
         >
           {isLoading ? '⏳' : '➤'}
-        </button>
+        </Button>
       </form>
     </div>
   );
