@@ -1,4 +1,4 @@
-![WaifuVerse](./public/blue-icon.jpeg)
+![WaifuVerse](./blue-icon.jpeg)
 
 # WaifuVerse
 
