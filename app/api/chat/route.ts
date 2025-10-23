@@ -101,7 +101,7 @@ You were caught in the Waifuverse game and now belong to this player. Show appre
       system: systemPrompt,
       messages,
       temperature: 0.8,
-      maxTokens: 200,
+      maxSteps: 1,
     });
 
     return result.toDataStreamResponse();
