@@ -5,22 +5,36 @@ interface ManaBarProps extends React.ComponentProps<"div"> {
   props?: BitProgressProps;
   variant?: "retro" | "default";
   value?: number;
+  label?: string;
 }
 
 function HealthBar({
   className,
   variant,
   value,
+  label,
   ...props
 }: ManaBarProps) {
   return (
-    <Progress
-      {...props}
-      value={value}
-      variant={variant}
-      className={className}
-      progressBg="bg-red-500"
-    />
+    <div className="flex items-center gap-2">
+      {label && (
+        <span className="font-mono text-xs text-foreground min-w-[2.5rem]">
+          {label}
+        </span>
+      )}
+      <Progress
+        {...props}
+        value={value}
+        variant={variant}
+        className={className}
+        progressBg="bg-primary"
+      />
+      {label && value !== undefined && (
+        <span className="font-mono text-xs text-foreground min-w-[2rem] text-right">
+          {value}
+        </span>
+      )}
+    </div>
   );
 }
 
