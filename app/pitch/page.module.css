@@ -1312,6 +1312,73 @@
   z-index: 1;
 }
 
+/* Slide 9: Call to Action */
+.ctaSlide {
+  background-image: url('/callto.jpeg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.ctaSlide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+.ctaContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  height: 100%;
+}
+
+.ctaTitle {
+  font-size: clamp(2rem, 8vw, 4rem);
+  color: #f15bb5;
+  text-shadow: 4px 4px 0px #000;
+  letter-spacing: 0.1em;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.ctaButton {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: white;
+  background: #f15bb5;
+  padding: 1.5rem 3rem;
+  border: 4px solid #000;
+  box-shadow: 6px 6px 0px #000;
+  text-decoration: none;
+  text-shadow: 2px 2px 0px #000;
+  letter-spacing: 0.1em;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.ctaButton:hover {
+  background: #fee2f8;
+  color: #f15bb5;
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0px #000;
+}
+
+.ctaButton:active {
+  transform: translateY(2px);
+  box-shadow: 3px 3px 0px #000;
+}
+
 .roadmapTimeline {
   max-width: 800px;
   margin: 3rem auto;

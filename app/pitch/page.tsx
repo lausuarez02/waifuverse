@@ -7,7 +7,7 @@ import styles from "./page.module.css";
 
 export default function PitchDeck() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const totalSlides = 9;
+  const totalSlides = 10;
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
@@ -404,6 +404,18 @@ export default function PitchDeck() {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Slide 9: Call to Action */}
+      <div
+        className={`${styles.slide} ${styles.ctaSlide} ${currentSlide === 9 ? styles.active : ""}`}
+      >
+        <div className={styles.ctaContent}>
+          <h2 className={styles.ctaTitle}>Want to try?</h2>
+          <a href="/" className={styles.ctaButton}>
+            PLAY NOW
+          </a>
         </div>
       </div>
 
