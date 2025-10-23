@@ -1,4 +1,4 @@
-import { openai } from '@ai-sdk/openai';
+import { createOpenAI } from '@ai-sdk/openai';
 import { streamText } from 'ai';
 import { NextRequest } from 'next/server';
 import { createClient } from "@farcaster/quick-auth";
@@ -71,10 +71,10 @@ export async function POST(req: NextRequest) {
       return new Response('Invalid waifu ID', { status: 400 });
     }
 
-    // Create Grok client using OpenAI-compatible API
-    const grok = openai.languageModel('grok-2-1212', {
+    // Create custom OpenAI provider for Grok
+    const grok = createOpenAI({
       baseURL: 'https://api.x.ai/v1',
-      apiKey: process.env.XAI_API_KEY,
+      apiKey: process.env.XAI_API_KEY || '',
     });
 
     const systemPrompt = `You are ${waifu.name}, a waifu character in the Waifuverse game.
@@ -97,7 +97,7 @@ IMPORTANT GUIDELINES:
 You were caught in the Waifuverse game and now belong to this player. Show appreciation for being their waifu while maintaining your unique personality!`;
 
     const result = streamText({
-      model: grok,
+      model: grok('grok-2-1212'),
       system: systemPrompt,
       messages,
       temperature: 0.8,

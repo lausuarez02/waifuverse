@@ -1,7 +1,6 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useChat } from "ai/react";
 import { Button } from "@/components/ui/8bit/button";
 import styles from "./page.module.css";
 
@@ -17,6 +16,12 @@ const waifuData: Record<string, {
   w4: { name: "Hana", emoji: "🌺", element: "earth" }
 };
 
+interface Message {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+}
+
 export default function ChatPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -24,21 +29,92 @@ export default function ChatPage() {
   const waifu = waifuData[waifuId];
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
-    api: '/api/chat',
-    body: { waifuId },
-    headers: {
-      'Authorization': `Bearer ${typeof window !== 'undefined' ? localStorage.getItem('fc_auth_token') : ''}`
-    },
-    onError: (error) => {
-      console.error('Chat error:', error);
-    }
-  });
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!input.trim() || isLoading) return;
+
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      role: 'user',
+      content: input.trim()
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setInput('');
+    setIsLoading(true);
+
+    try {
+      const token = localStorage.getItem('fc_auth_token');
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          messages: [...messages, userMessage].map(m => ({
+            role: m.role,
+            content: m.content
+          })),
+          waifuId
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Chat request failed');
+      }
+
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
+      let assistantMessage = '';
+
+      const assistantId = (Date.now() + 1).toString();
+      setMessages(prev => [...prev, {
+        id: assistantId,
+        role: 'assistant',
+        content: ''
+      }]);
+
+      while (reader) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value);
+        const lines = chunk.split('\n');
+
+        for (const line of lines) {
+          if (line.startsWith('0:')) {
+            const text = line.substring(2).replace(/^"|"$/g, '');
+            assistantMessage += text;
+            setMessages(prev => prev.map(m =>
+              m.id === assistantId
+                ? { ...m, content: assistantMessage }
+                : m
+            ));
+          }
+        }
+      }
+
+      setIsLoading(false);
+    } catch (error) {
+      console.error('Chat error:', error);
+      setIsLoading(false);
+      setMessages(prev => [...prev, {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        content: 'Sorry, I had trouble responding. Please try again!'
+      }]);
+    }
+  };
 
   if (!waifu) {
     return (
@@ -119,7 +195,7 @@ export default function ChatPage() {
         <input
           type="text"
           value={input}
-          onChange={handleInputChange}
+          onChange={(e) => setInput(e.target.value)}
           placeholder={`Message ${waifu.name}...`}
           className={styles.input}
           disabled={isLoading}
