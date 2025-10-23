@@ -192,47 +192,46 @@
 /* Input Form */
 .inputForm {
   display: flex;
-  gap: 1rem;
-  padding: 1.5rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.8));
-  border-top: 4px solid #f15bb5;
-  box-shadow: 0 -4px 20px rgba(241, 91, 181, 0.3);
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  background: transparent;
   position: sticky;
   bottom: 0;
 }
 
-.input {
-  flex: 1;
-  padding: 1rem 1.5rem;
-  font-family: var(--font-source-code-pro), monospace;
-  font-size: 0.9rem;
-  background: rgba(30, 30, 62, 0.9);
-  border: 3px solid #f15bb5;
-  color: #fee2f8;
-  border-radius: 8px;
-  outline: none;
-  box-shadow: 0 0 15px rgba(241, 91, 181, 0.3);
-  transition: all 0.3s ease;
-}
-
-.input:focus {
-  box-shadow: 0 0 25px rgba(241, 91, 181, 0.6);
-  border-color: #ff006e;
-}
-
-.input::placeholder {
-  color: rgba(254, 226, 248, 0.5);
-}
-
-.input:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+/* Input is now using the 8bit Input component */
 
 .sendButton {
-  font-family: var(--font-press-start), monospace !important;
-  font-size: 0.8rem !important;
-  white-space: nowrap;
+  min-width: 50px;
+  height: 50px;
+  padding: 0;
+  font-size: 1.5rem;
+  background: #f15bb5;
+  color: white;
+  border: 3px solid #f15bb5;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(241, 91, 181, 0.5);
+}
+
+.sendButton:hover:not(:disabled) {
+  background: #ff006e;
+  border-color: #ff006e;
+  box-shadow: 0 0 25px rgba(241, 91, 181, 0.8);
+  transform: scale(1.05);
+}
+
+.sendButton:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.sendButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* Scrollbar styling */
