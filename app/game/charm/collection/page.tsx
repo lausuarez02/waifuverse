@@ -358,10 +358,7 @@ export default function CollectionPage() {
                   minted={isMinted}
                   onMint={() => handleMint(waifu.id)}
                   onChat={() => {
-                    // TODO: Implement chat functionality
-                    toast.info('Chat feature coming soon! 💬', {
-                      description: `Start a conversation with ${waifu.name}`
-                    });
+                    router.push(`/game/charm/chat?waifuId=${waifu.id}`);
                   }}
                 />
               );

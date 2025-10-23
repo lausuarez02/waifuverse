@@ -21,36 +21,41 @@ interface PixelMapProps {
 
 // Removed decorative objects for performance optimization
 
-// Simplified waifu sprite icon - no animations for performance
+// Cool PINK heart icon for waifu markers - easy to see on map!
 function createWaifuSpriteIcon(spriteUrl: string, inRange?: boolean, captured?: boolean) {
-  const glowColor = captured ? 'transparent' : inRange ? '#00ff00' : '#f15bb5';
+  const glowColor = captured ? 'rgba(102, 102, 102, 0.5)' : inRange ? 'rgba(0, 255, 0, 0.8)' : 'rgba(241, 91, 181, 0.8)';
   const opacity = captured ? '0.5' : '1';
+  const animation = inRange && !captured ? 'pulse 1.5s infinite' : 'none';
 
   return L.divIcon({
     html: `
       <div style="
-        width: 40px;
-        height: 40px;
-        overflow: hidden;
-        image-rendering: pixelated;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         pointer-events: none;
+        animation: ${animation};
       ">
-        <img
-          src="${spriteUrl}"
-          style="
-            width: 160px;
-            height: auto;
-            image-rendering: pixelated;
-            object-fit: none;
-            opacity: ${opacity};
-            ${captured ? 'filter: grayscale(1);' : `box-shadow: 0 0 10px ${glowColor};`}
-          "
-        />
+        <div style="
+          font-size: 40px;
+          filter: drop-shadow(0 0 10px ${glowColor})
+                  drop-shadow(0 0 20px ${glowColor});
+          opacity: ${opacity};
+          ${captured ? 'filter: grayscale(1) drop-shadow(0 0 5px rgba(102, 102, 102, 0.3));' : ''}
+        ">💖</div>
       </div>
+      <style>
+        @keyframes pulse {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.2); }
+        }
+      </style>
     `,
     className: '',
-    iconSize: [40, 40],
-    iconAnchor: [20, 20],
+    iconSize: [50, 50],
+    iconAnchor: [25, 25],
   });
 }
 

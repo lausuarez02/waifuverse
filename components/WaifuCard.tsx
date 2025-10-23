@@ -70,7 +70,7 @@ export function WaifuCard({
           fps={8}
           className={styles.image}
         />
-        {captured && (
+        {captured && !minted && (
           <div className={styles.capturedOverlay}>
             <span className={styles.capturedText}>CAPTURED ✓</span>
           </div>

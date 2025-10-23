@@ -7,6 +7,36 @@ import { haversineDistance, formatDistance } from "@/lib/geo";
 import { getCaptured } from "@/lib/store";
 import styles from "./page.module.css";
 
+// Calculate bearing (direction) from point A to point B
+function calculateBearing(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const toRadians = (deg: number) => (deg * Math.PI) / 180;
+  const toDegrees = (rad: number) => (rad * 180) / Math.PI;
+
+  const dLng = toRadians(lng2 - lng1);
+  const lat1Rad = toRadians(lat1);
+  const lat2Rad = toRadians(lat2);
+
+  const y = Math.sin(dLng) * Math.cos(lat2Rad);
+  const x = Math.cos(lat1Rad) * Math.sin(lat2Rad) -
+            Math.sin(lat1Rad) * Math.cos(lat2Rad) * Math.cos(dLng);
+
+  const bearing = toDegrees(Math.atan2(y, x));
+  return (bearing + 360) % 360; // Normalize to 0-360
+}
+
+// Get arrow emoji based on direction
+function getDirectionArrow(relativeBearing: number): string {
+  // Convert relative bearing to 8-direction arrow
+  if (relativeBearing >= 337.5 || relativeBearing < 22.5) return '⬆️';
+  if (relativeBearing >= 22.5 && relativeBearing < 67.5) return '↗️';
+  if (relativeBearing >= 67.5 && relativeBearing < 112.5) return '➡️';
+  if (relativeBearing >= 112.5 && relativeBearing < 157.5) return '↘️';
+  if (relativeBearing >= 157.5 && relativeBearing < 202.5) return '⬇️';
+  if (relativeBearing >= 202.5 && relativeBearing < 247.5) return '↙️';
+  if (relativeBearing >= 247.5 && relativeBearing < 292.5) return '⬅️';
+  return '↖️';
+}
+
 // Dynamic import to avoid SSR issues with Leaflet
 const PixelMap = dynamic(() => import("@/components/PixelMap"), {
   ssr: false,
@@ -217,6 +247,33 @@ export default function MapPage() {
               className={styles.pixelMap}
             />
           </div>
+
+          {/* Proximity Indicator - shows distance and direction to nearest waifu */}
+          {nearestSpawn && (() => {
+            // Calculate bearing to waifu
+            const bearingToWaifu = calculateBearing(
+              userLocation.lat,
+              userLocation.lng,
+              nearestSpawn.spawn.lat,
+              nearestSpawn.spawn.lng
+            );
+
+            // Calculate relative bearing (direction relative to where user is facing)
+            const relativeBearing = (bearingToWaifu - heading + 360) % 360;
+            const directionArrow = getDirectionArrow(relativeBearing);
+
+            return (
+              <div className={`${styles.proximityIndicator} ${nearestSpawn.distance <= nearestSpawn.spawn.radius ? styles.proximityInRange : ''}`}>
+                <div className={styles.proximityArrow}>{directionArrow}</div>
+                <div className={styles.proximityDistance}>
+                  {formatDistance(nearestSpawn.distance)}
+                </div>
+                <div className={styles.proximityName}>
+                  {nearestSpawn.spawn.emoji} {nearestSpawn.spawn.name}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Bottom Controls */}
           <div className={styles.bottomControls}>
