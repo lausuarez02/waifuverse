@@ -48,6 +48,7 @@ function Button({ children, asChild, ...props }: BitButtonProps) {
       {...props}
       className={cn(
         "rounded-none active:translate-y-1 transition-transform relative inline-flex items-center justify-center gap-1.5 border-none",
+        variant === "outline" && "!bg-transparent hover:!bg-primary/10",
         font !== "normal" && "retro",
         className
       )}

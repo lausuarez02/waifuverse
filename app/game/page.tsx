@@ -146,7 +146,7 @@ export default function GameDashboard() {
             disabled={isLoading}
             className={styles.signInButton}
           >
-            {isLoading ? 'SIGNING IN...' : 'SIGN IN WITH FARCASTER'}
+            {isLoading ? 'SIGNING IN...' : 'SIGN IN'}
           </Button>
         </div>
       </div>
