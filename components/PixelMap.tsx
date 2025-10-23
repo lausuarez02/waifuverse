@@ -23,8 +23,8 @@ interface PixelMapProps {
 
 // Cool PINK heart icon for waifu markers - easy to see on map!
 function createWaifuSpriteIcon(spriteUrl: string, inRange?: boolean, captured?: boolean) {
-  const glowColor = captured ? 'rgba(102, 102, 102, 0.5)' : inRange ? 'rgba(0, 255, 0, 0.8)' : 'rgba(241, 91, 181, 0.8)';
-  const opacity = captured ? '0.5' : '1';
+  const glowColor = captured ? 'rgba(241, 91, 181, 0.6)' : inRange ? 'rgba(0, 255, 0, 0.8)' : 'rgba(241, 91, 181, 0.8)';
+  const opacity = captured ? '0.8' : '1';
   const animation = inRange && !captured ? 'pulse 1.5s infinite' : 'none';
 
   return L.divIcon({
@@ -43,7 +43,6 @@ function createWaifuSpriteIcon(spriteUrl: string, inRange?: boolean, captured?: 
           filter: drop-shadow(0 0 10px ${glowColor})
                   drop-shadow(0 0 20px ${glowColor});
           opacity: ${opacity};
-          ${captured ? 'filter: grayscale(1) drop-shadow(0 0 5px rgba(102, 102, 102, 0.3));' : ''}
         ">💖</div>
       </div>
       <style>
