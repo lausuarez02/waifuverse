@@ -378,9 +378,19 @@
 }
 
 .whyIconSvg {
-  width: 60px;
-  height: 60px;
+  width: 90px;
+  height: auto;
+  max-height: 90px;
   filter: drop-shadow(3px 3px 0px #000);
+  display: block;
+}
+
+.whyIconImg {
+  width: 70px;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0px #000);
+  display: block;
 }
 
 .whyIcon {

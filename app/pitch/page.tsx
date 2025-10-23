@@ -46,110 +46,21 @@ export default function PitchDeck() {
 
           <div className={styles.whyGrid}>
             <div className={styles.whyCard}>
-              <svg viewBox="0 0 100 90" className={styles.whyIconSvg}>
-                {/* Pixel heart */}
-                <rect x="20" y="5" width="20" height="10" fill="#f15bb5" />
-                <rect x="60" y="5" width="20" height="10" fill="#f15bb5" />
-                <rect x="10" y="15" width="10" height="10" fill="#f15bb5" />
-                <rect x="20" y="15" width="20" height="10" fill="#fee2f8" />
-                <rect x="40" y="15" width="20" height="10" fill="#f15bb5" />
-                <rect x="60" y="15" width="20" height="10" fill="#fee2f8" />
-                <rect x="80" y="15" width="10" height="10" fill="#f15bb5" />
-                <rect x="10" y="25" width="10" height="10" fill="#f15bb5" />
-                <rect x="20" y="25" width="60" height="10" fill="#fee2f8" />
-                <rect x="80" y="25" width="10" height="10" fill="#f15bb5" />
-                <rect x="10" y="35" width="10" height="10" fill="#f15bb5" />
-                <rect x="20" y="35" width="60" height="10" fill="#fee2f8" />
-                <rect x="80" y="35" width="10" height="10" fill="#f15bb5" />
-                <rect x="10" y="45" width="10" height="10" fill="#f15bb5" />
-                <rect x="20" y="45" width="60" height="10" fill="#fee2f8" />
-                <rect x="80" y="45" width="10" height="10" fill="#f15bb5" />
-                <rect x="20" y="55" width="60" height="10" fill="#f15bb5" />
-                <rect x="30" y="65" width="40" height="10" fill="#f15bb5" />
-                <rect x="40" y="75" width="20" height="10" fill="#f15bb5" />
-              </svg>
+              <img src="/corazon8bit.png" alt="Heart icon" className={styles.whyIconImg} />
               <p className={styles.whyText}>
                 Many players don&apos;t chase raw power—they seek bond and dream of making her real.
               </p>
             </div>
 
             <div className={styles.whyCard}>
-              <svg viewBox="0 0 100 105" className={styles.whyIconSvg}>
-                {/* Pixel heart with map */}
-                {/* Outer pink heart */}
-                <rect x="25" y="5" width="10" height="10" fill="#000" />
-                <rect x="65" y="5" width="10" height="10" fill="#000" />
-                <rect x="15" y="15" width="10" height="10" fill="#000" />
-                <rect x="25" y="15" width="40" height="10" fill="#f15bb5" />
-                <rect x="75" y="15" width="10" height="10" fill="#000" />
-                <rect x="10" y="25" width="5" height="10" fill="#000" />
-                <rect x="15" y="25" width="70" height="10" fill="#f15bb5" />
-                <rect x="85" y="25" width="5" height="10" fill="#000" />
-                <rect x="5" y="35" width="5" height="10" fill="#000" />
-                <rect x="10" y="35" width="10" height="10" fill="#f15bb5" />
-                <rect x="20" y="35" width="60" height="10" fill="#fee2f8" />
-                <rect x="80" y="35" width="10" height="10" fill="#f15bb5" />
-                <rect x="90" y="35" width="5" height="10" fill="#000" />
-                <rect x="5" y="45" width="5" height="10" fill="#000" />
-                <rect x="10" y="45" width="10" height="10" fill="#f15bb5" />
-                <rect x="20" y="45" width="60" height="10" fill="#fee2f8" />
-                <rect x="80" y="45" width="10" height="10" fill="#f15bb5" />
-                <rect x="90" y="45" width="5" height="10" fill="#000" />
-                <rect x="10" y="55" width="5" height="10" fill="#000" />
-                <rect x="15" y="55" width="70" height="10" fill="#f15bb5" />
-                <rect x="85" y="55" width="5" height="10" fill="#000" />
-                <rect x="15" y="65" width="5" height="10" fill="#000" />
-                <rect x="20" y="65" width="60" height="10" fill="#f15bb5" />
-                <rect x="80" y="65" width="5" height="10" fill="#000" />
-                <rect x="25" y="75" width="5" height="5" fill="#000" />
-                <rect x="30" y="75" width="40" height="10" fill="#f15bb5" />
-                <rect x="70" y="75" width="5" height="5" fill="#000" />
-                <rect x="35" y="85" width="5" height="5" fill="#000" />
-                <rect x="40" y="85" width="20" height="10" fill="#f15bb5" />
-                <rect x="60" y="85" width="5" height="5" fill="#000" />
-                <rect x="45" y="95" width="10" height="5" fill="#000" />
-
-                {/* Map/location icon in center */}
-                <rect x="40" y="38" width="5" height="5" fill="#FDD835" />
-                <rect x="45" y="38" width="10" height="5" fill="#FFB300" />
-                <rect x="55" y="38" width="5" height="5" fill="#FDD835" />
-                <rect x="45" y="43" width="10" height="10" fill="#FDD835" />
-              </svg>
+              <img src="/mapa8bit.png" alt="Map icon" className={styles.whyIconImg} />
               <p className={styles.whyText}>
                 The IRL map creates regional scarcity and opens the door to our virtual→real narrative.
               </p>
             </div>
 
             <div className={styles.whyCard}>
-              <svg viewBox="0 0 100 80" className={styles.whyIconSvg}>
-                {/* Pixel star */}
-                <rect x="45" y="0" width="10" height="8" fill="#000" />
-                <rect x="35" y="8" width="10" height="8" fill="#000" />
-                <rect x="45" y="8" width="10" height="8" fill="#FDD835" />
-                <rect x="55" y="8" width="10" height="8" fill="#000" />
-                <rect x="25" y="16" width="10" height="8" fill="#000" />
-                <rect x="35" y="16" width="10" height="8" fill="#FFF9C4" />
-                <rect x="45" y="16" width="10" height="8" fill="#FDD835" />
-                <rect x="55" y="16" width="10" height="8" fill="#FFF9C4" />
-                <rect x="65" y="16" width="10" height="8" fill="#000" />
-                <rect x="0" y="24" width="10" height="8" fill="#000" />
-                <rect x="10" y="24" width="15" height="8" fill="#FFF9C4" />
-                <rect x="25" y="24" width="10" height="8" fill="#FDD835" />
-                <rect x="35" y="24" width="30" height="8" fill="#FFF9C4" />
-                <rect x="65" y="24" width="10" height="8" fill="#FDD835" />
-                <rect x="75" y="24" width="15" height="8" fill="#FFF9C4" />
-                <rect x="90" y="24" width="10" height="8" fill="#000" />
-                <rect x="10" y="32" width="10" height="8" fill="#000" />
-                <rect x="20" y="32" width="60" height="8" fill="#FDD835" />
-                <rect x="80" y="32" width="10" height="8" fill="#000" />
-                <rect x="25" y="40" width="10" height="8" fill="#000" />
-                <rect x="35" y="40" width="30" height="8" fill="#FDD835" />
-                <rect x="65" y="40" width="10" height="8" fill="#000" />
-                <rect x="35" y="48" width="10" height="8" fill="#000" />
-                <rect x="45" y="48" width="10" height="8" fill="#FDD835" />
-                <rect x="55" y="48" width="10" height="8" fill="#000" />
-                <rect x="45" y="56" width="10" height="8" fill="#000" />
-              </svg>
+              <img src="/waifulvlup.png" alt="Waifu evolution icon" className={styles.whyIconImg} />
               <p className={styles.whyText}>
                 The visual evolution (pixel → illustration → photo) isn&apos;t just a mechanic; it&apos;s an emotional progression.
               </p>
