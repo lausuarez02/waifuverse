@@ -3,6 +3,7 @@ This is a demo Mini App application built using OnchainKit and the Farcaster SDK
 
 ## Prerequisites
 
+
 Before getting started, make sure you have:
 
 
