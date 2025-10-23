@@ -109,7 +109,7 @@
 
 /* Slide 1: Intro Image */
 .introSlide {
-  background-image: url('/wiafuversepitch1.png');
+  background-image: url('/wiafuversepitch1169.jpeg');
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -425,6 +425,7 @@
   align-items: center;
   justify-content: center;
   position: relative;
+  overflow: hidden;
 }
 
 .phoneMockup::before {
@@ -435,8 +436,16 @@
   transform: translateX(-50%);
   width: 80px;
   height: 6px;
-  background: #f15bb5;
+  background: transparent;
   border-radius: 3px;
+  z-index: 2;
+}
+
+.phoneVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 22px;
 }
 
 .mockupLabel {

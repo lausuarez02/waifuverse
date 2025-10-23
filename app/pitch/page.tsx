@@ -7,7 +7,7 @@ import styles from "./page.module.css";
 
 export default function PitchDeck() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const totalSlides = 11;
+  const totalSlides = 9;
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
@@ -23,24 +23,12 @@ export default function PitchDeck() {
 
   return (
     <div className={styles.pitchContainer}>
-      {/* Slide 0: Hook */}
+      {/* Slide 0: Intro Image */}
       <div
-        className={`${styles.slide} ${styles.hookSlide} ${currentSlide === 0 ? styles.active : ""}`}
-      >
-        <div className={styles.slideContent}>
-          <h1 className={styles.hookTitle}>When Tinder for otakus meets Pokémon Go</h1>
-          <p className={styles.hookTagline}>
-            Find her, charm her, make her real.
-          </p>
-        </div>
-      </div>
-
-      {/* Slide 1: Intro Image */}
-      <div
-        className={`${styles.slide} ${styles.introSlide} ${currentSlide === 1 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.introSlide} ${currentSlide === 0 ? styles.active : ""}`}
       >
         <div className={styles.introContent}>
-          <div className={`${styles.introTextContainer} ${currentSlide === 1 ? styles.animate : ""}`}>
+          <div className={`${styles.introTextContainer} ${currentSlide === 0 ? styles.animate : ""}`}>
             <p className={`${styles.introLine} ${styles.line1}`}>You found her.</p>
             <p className={`${styles.introLine} ${styles.line2}`}>You charmed her.</p>
             <p className={`${styles.introLine} ${styles.line3}`}>She&apos;s with you now.</p>
@@ -49,9 +37,9 @@ export default function PitchDeck() {
         </div>
       </div>
 
-      {/* Slide 2: Why Waifuverse */}
+      {/* Slide 1: Why Waifuverse */}
       <div
-        className={`${styles.slide} ${styles.whySlide} ${currentSlide === 2 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.whySlide} ${currentSlide === 1 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
           <h2 className={styles.slideTitle}>Why Waifuverse?</h2>
@@ -170,18 +158,18 @@ export default function PitchDeck() {
         </div>
       </div>
 
-      {/* Slide 3: Gameplay */}
+      {/* Slide 2: Gameplay */}
       <div
-        className={`${styles.slide} ${styles.gameplaySlide} ${currentSlide === 3 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.gameplaySlide} ${currentSlide === 2 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
           <h2 className={styles.slideTitle}>Gameplay</h2>
         </div>
       </div>
 
-      {/* Slide 4: Find her, charm her */}
+      {/* Slide 3: Find her, charm her */}
       <div
-        className={`${styles.slide} ${styles.defaultBgSlide} ${currentSlide === 4 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.defaultBgSlide} ${currentSlide === 3 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
           <div className={styles.splitLayout}>
@@ -228,15 +216,23 @@ export default function PitchDeck() {
         </div>
       </div>
 
-      {/* Slide 5: Make her real */}
+      {/* Slide 4: Make her real */}
       <div
-        className={`${styles.slide} ${styles.defaultBgSlide} ${currentSlide === 5 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.defaultBgSlide} ${currentSlide === 4 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
           <div className={styles.splitLayout}>
             <div className={styles.videoPlaceholder}>
               <div className={styles.phoneMockup}>
-                <span className={styles.mockupLabel}>Video/Image</span>
+                <video
+                  className={styles.phoneVideo}
+                  autoPlay
+                  muted
+                  playsInline
+                  key={currentSlide === 4 ? "playing" : "paused"}
+                >
+                  <source src="/videos/envolvevideo.mp4" type="video/mp4" />
+                </video>
               </div>
             </div>
 
@@ -270,9 +266,9 @@ export default function PitchDeck() {
         </div>
       </div>
 
-      {/* Slide 6: Business Model & Economy */}
+      {/* Slide 5: Business Model & Economy */}
       <div
-        className={`${styles.slide} ${styles.businessSlide} ${currentSlide === 6 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.businessSlide} ${currentSlide === 5 ? styles.active : ""}`}
       >
         <div className={styles.businessContent}>
           <h2 className={styles.businessTitle}>Business Model & Economy</h2>
@@ -301,9 +297,9 @@ export default function PitchDeck() {
         </div>
       </div>
 
-      {/* Slide 7: Market Opportunity */}
+      {/* Slide 6: Market Opportunity */}
       <div
-        className={`${styles.slide} ${styles.defaultBgSlide} ${currentSlide === 7 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.defaultBgSlide} ${currentSlide === 6 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
           <h2 className={styles.slideTitle}>Market Opportunity</h2>
@@ -342,44 +338,9 @@ export default function PitchDeck() {
         </div>
       </div>
 
-      {/* Slide 8: Market Opportunity 2 - Visual */}
+      {/* Slide 7: Team */}
       <div
-        className={`${styles.slide} ${styles.defaultBgSlide} ${currentSlide === 8 ? styles.active : ""}`}
-      >
-        <div className={styles.slideContent}>
-          <h2 className={styles.slideTitle}>Total Addressable Market</h2>
-
-          <div className={styles.unifiedChart}>
-            <svg viewBox="0 0 700 450" className={styles.unifiedSvg}>
-              {/* Main TAM box */}
-              <rect x="40" y="40" width="620" height="320" fill="none" stroke="#f15bb5" strokeWidth="5" />
-
-              {/* Gacha section - 66% */}
-              <rect x="40" y="40" width="409" height="320" fill="#f15bb5" opacity="0.3" />
-              <text x="245" y="175" textAnchor="middle" fill="#fff" fontSize="48" fontWeight="bold" className={styles.chartText}>$12B</text>
-              <text x="245" y="210" textAnchor="middle" fill="#fff" fontSize="18" className={styles.chartText}>Waifu/Anime</text>
-              <text x="245" y="235" textAnchor="middle" fill="#fff" fontSize="18" className={styles.chartText}>Gacha</text>
-
-              {/* AI section - 27% */}
-              <rect x="449" y="40" width="211" height="160" fill="#9d4edd" opacity="0.4" />
-              <text x="555" y="105" textAnchor="middle" fill="#fff" fontSize="36" fontWeight="bold" className={styles.chartText}>$5B</text>
-              <text x="555" y="135" textAnchor="middle" fill="#fff" fontSize="16" className={styles.chartText}>AI Companions</text>
-
-              {/* AR section - 7% */}
-              <rect x="449" y="200" width="211" height="160" fill="#fee2f8" opacity="0.5" />
-              <text x="555" y="265" textAnchor="middle" fill="#333" fontSize="30" fontWeight="bold" className={styles.chartText}>$1.3B</text>
-              <text x="555" y="295" textAnchor="middle" fill="#333" fontSize="14" className={styles.chartText}>Pokémon GO-like</text>
-
-              {/* Total label */}
-              <text x="350" y="400" textAnchor="middle" fill="#f15bb5" fontSize="36" fontWeight="bold" className={styles.chartText}>TAM: $18.3B</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      {/* Slide 9: Team */}
-      <div
-        className={`${styles.slide} ${styles.teamSlide} ${currentSlide === 9 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.teamSlide} ${currentSlide === 7 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
           <h2 className={styles.slideTitle}>Team</h2>
@@ -404,9 +365,9 @@ export default function PitchDeck() {
         </div>
       </div>
 
-      {/* Slide 10: Roadmap */}
+      {/* Slide 8: Roadmap */}
       <div
-        className={`${styles.slide} ${styles.roadmapSlide} ${currentSlide === 10 ? styles.active : ""}`}
+        className={`${styles.slide} ${styles.roadmapSlide} ${currentSlide === 8 ? styles.active : ""}`}
       >
         <div className={styles.slideContent}>
           <h2 className={styles.slideTitle}>Roadmap</h2>
