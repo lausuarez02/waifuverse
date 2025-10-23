@@ -40,11 +40,15 @@
   text-shadow: 2px 2px 0px #000, 0 0 10px #f15bb5;
 }
 
-.error {
+.error, .loading {
   text-align: center;
   padding: 3rem;
   font-family: var(--font-press-start), monospace;
   color: #ff6b6b;
+}
+
+.loading {
+  color: #f15bb5;
 }
 
 /* Chat Container */

@@ -101,10 +101,9 @@ You were caught in the Waifuverse game and now belong to this player. Show appre
       system: systemPrompt,
       messages,
       temperature: 0.8,
-      maxSteps: 1,
     });
 
-    return result.toDataStreamResponse();
+    return result.toTextStreamResponse();
   } catch (error) {
     console.error('Chat API error:', error);
     return new Response('Internal Server Error', { status: 500 });
