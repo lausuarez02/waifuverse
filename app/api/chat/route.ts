@@ -1,5 +1,3 @@
-import { createOpenAI } from '@ai-sdk/openai';
-import { streamText } from 'ai';
 import { NextRequest } from 'next/server';
 import { createClient } from "@farcaster/quick-auth";
 
@@ -71,12 +69,6 @@ export async function POST(req: NextRequest) {
       return new Response('Invalid waifu ID', { status: 400 });
     }
 
-    // Create custom OpenAI provider for Grok
-    const grok = createOpenAI({
-      baseURL: 'https://api.x.ai/v1',
-      apiKey: process.env.XAI_API_KEY || '',
-    });
-
     const systemPrompt = `You are ${waifu.name}, a waifu character in the Waifuverse game.
 
 PERSONALITY: ${waifu.personality}
@@ -96,14 +88,39 @@ IMPORTANT GUIDELINES:
 
 You were caught in the Waifuverse game and now belong to this player. Show appreciation for being their waifu while maintaining your unique personality!`;
 
-    const result = streamText({
-      model: grok('grok-2-1212'),
-      system: systemPrompt,
-      messages,
-      temperature: 0.8,
+    // Call Grok API directly with correct format
+    const response = await fetch('https://api.x.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${process.env.XAI_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: 'grok-2-1212',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          ...messages
+        ],
+        stream: true,
+        temperature: 0.8,
+        max_tokens: 200
+      })
     });
 
-    return result.toTextStreamResponse();
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Grok API error:', errorText);
+      throw new Error('Grok API request failed');
+    }
+
+    // Return streaming response
+    return new Response(response.body, {
+      headers: {
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-cache',
+        'Connection': 'keep-alive'
+      }
+    });
   } catch (error) {
     console.error('Chat API error:', error);
     return new Response('Internal Server Error', { status: 500 });

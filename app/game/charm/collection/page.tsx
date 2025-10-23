@@ -47,6 +47,11 @@ export default function CollectionPage() {
   const [captured, setCaptured] = useState<CapturedWaifu[]>([]);
   const [minted, setMinted] = useState<Set<string>>(new Set());
   const [mintingWaifuId, setMintingWaifuId] = useState<string | null>(null);
+  const [spawnsData, setSpawnsData] = useState<Map<string, {
+    rarity: string;
+    maxSupply: number;
+    currentSupply: number;
+  }>>(new Map());
 
   useEffect(() => {
     // Load captures from backend first, fallback to localStorage
@@ -74,20 +79,26 @@ export default function CollectionPage() {
             console.log('Loaded captures from DB:', capturesData);
 
             // Transform DB captures to CapturedWaifu format
-            // We need to get the spawn data to fill in name, emoji, capturedImg
+            // We need to get the spawn data to fill in name, emoji, capturedImg, rarity, etc
             // IMPORTANT: Include inactive spawns so captured waifus always display
             const spawnsRes = await fetch('/api/spawns?includeInactive=true');
             if (spawnsRes.ok) {
-              const spawnsData = await spawnsRes.json() as Array<{
+              const spawnsArray = await spawnsRes.json() as Array<{
                 id: string;
                 name: string;
                 emoji: string;
                 img: string;
                 capturedImg: string;
+                rarity: string;
+                maxSupply: number;
+                currentSupply: number;
               }>;
               const spawnsMap = new Map(
-                spawnsData.map(s => [s.id, s])
+                spawnsArray.map(s => [s.id, s])
               );
+
+              // Store spawns data for later use in rendering
+              setSpawnsData(spawnsMap);
 
               const dbCaptures: CapturedWaifu[] = capturesData.captures.map(c => {
                 const spawn = spawnsMap.get(c.waifuId);
@@ -331,17 +342,17 @@ export default function CollectionPage() {
                 stats: { power: 50, charm: 50, speed: 50 }
               };
 
-              // Determine rarity from waifu ID or default to common
-              const rarityMap: Record<string, 'common' | 'rare' | 'epic' | 'legendary'> = {
-                w1: 'common',
-                w2: 'rare',
-                w3: 'epic',
-                w4: 'common'
-              };
-              const rarity = rarityMap[waifu.id] || 'common';
+              // Get rarity and supply from database
+              const spawnData = spawnsData.get(waifu.id);
+              const rarity = (spawnData?.rarity || 'common') as 'common' | 'rare' | 'epic' | 'legendary';
+              const maxSupply = spawnData?.maxSupply || 100;
+              const currentSupply = spawnData?.currentSupply || 0;
 
               const isMinted = minted.has(waifu.id);
               const isMinting = mintingWaifuId === waifu.id && (isPending || isConfirming);
+
+              // Update lore to include supply info
+              const loreWithSupply = `${data.lore}\n\nSupply: ${currentSupply}/${maxSupply} minted`;
 
               return (
                 <WaifuCard
@@ -351,7 +362,7 @@ export default function CollectionPage() {
                   image={waifu.capturedImg}
                   rarity={rarity}
                   element={data.element}
-                  lore={data.lore}
+                  lore={loreWithSupply}
                   stats={data.stats}
                   captured={true}
                   mintable={!isMinting && !isMinted}

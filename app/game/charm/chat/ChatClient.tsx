@@ -89,17 +89,27 @@ export default function ChatClient() {
         if (done) break;
 
         const chunk = decoder.decode(value);
-        const lines = chunk.split('\n');
+        const lines = chunk.split('\n').filter(line => line.trim() !== '');
 
         for (const line of lines) {
-          if (line.startsWith('0:')) {
-            const text = line.substring(2).replace(/^"|"$/g, '');
-            assistantMessage += text;
-            setMessages(prev => prev.map(m =>
-              m.id === assistantId
-                ? { ...m, content: assistantMessage }
-                : m
-            ));
+          if (line.startsWith('data: ')) {
+            const data = line.substring(6);
+            if (data === '[DONE]') continue;
+
+            try {
+              const parsed = JSON.parse(data);
+              const content = parsed.choices?.[0]?.delta?.content;
+              if (content) {
+                assistantMessage += content;
+                setMessages(prev => prev.map(m =>
+                  m.id === assistantId
+                    ? { ...m, content: assistantMessage }
+                    : m
+                ));
+              }
+            } catch {
+              // Skip invalid JSON
+            }
           }
         }
       }
