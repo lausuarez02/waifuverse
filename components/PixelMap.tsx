@@ -21,7 +21,7 @@ interface PixelMapProps {
 
 // Removed decorative objects for performance optimization
 
-// Cool PINK heart icon for waifu markers - easy to see on map!
+// Location drop pin icon for waifu markers
 function createWaifuSpriteIcon(spriteUrl: string, inRange?: boolean, captured?: boolean) {
   const glowColor = captured ? 'rgba(241, 91, 181, 0.6)' : inRange ? 'rgba(0, 255, 0, 0.8)' : 'rgba(241, 91, 181, 0.8)';
   const opacity = captured ? '0.8' : '1';
@@ -38,12 +38,17 @@ function createWaifuSpriteIcon(spriteUrl: string, inRange?: boolean, captured?: 
         pointer-events: none;
         animation: ${animation};
       ">
-        <div style="
-          font-size: 40px;
-          filter: drop-shadow(0 0 10px ${glowColor})
-                  drop-shadow(0 0 20px ${glowColor});
-          opacity: ${opacity};
-        ">💖</div>
+        <img
+          src="/location-drop.png"
+          style="
+            width: 40px;
+            height: 40px;
+            filter: drop-shadow(0 0 10px ${glowColor})
+                    drop-shadow(0 0 20px ${glowColor});
+            opacity: ${opacity};
+          "
+          alt="Waifu location"
+        />
       </div>
       <style>
         @keyframes pulse {
@@ -54,7 +59,7 @@ function createWaifuSpriteIcon(spriteUrl: string, inRange?: boolean, captured?: 
     `,
     className: '',
     iconSize: [50, 50],
-    iconAnchor: [25, 25],
+    iconAnchor: [25, 50],
   });
 }
 
