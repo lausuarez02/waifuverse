@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/8bit/button";
 import styles from "./page.module.css";
@@ -47,21 +48,21 @@ export default function PitchDeck() {
 
           <div className={styles.whyGrid}>
             <div className={styles.whyCard}>
-              <img src="/corazon8bit.png" alt="Heart icon" className={styles.whyIconImg} />
+              <Image src="/corazon8bit.png" alt="Heart icon" width={80} height={80} className={styles.whyIconImg} />
               <p className={styles.whyText}>
                 Many players don&apos;t chase raw power—they seek bond and dream of making her real.
               </p>
             </div>
 
             <div className={styles.whyCard}>
-              <img src="/mapa8bit.png" alt="Map icon" className={styles.whyIconImg} />
+              <Image src="/mapa8bit.png" alt="Map icon" width={80} height={80} className={styles.whyIconImg} />
               <p className={styles.whyText}>
                 The IRL map creates regional scarcity and opens the door to our virtual→real narrative.
               </p>
             </div>
 
             <div className={styles.whyCard}>
-              <img src="/waifulvlup.png" alt="Waifu evolution icon" className={styles.whyIconImg} />
+              <Image src="/waifulvlup.png" alt="Waifu evolution icon" width={80} height={80} className={styles.whyIconImg} />
               <p className={styles.whyText}>
                 The visual evolution (pixel → illustration → photo) isn&apos;t just a mechanic; it&apos;s an emotional progression.
               </p>
@@ -412,9 +413,9 @@ export default function PitchDeck() {
       >
         <div className={styles.ctaContent}>
           <h2 className={styles.ctaTitle}>Want to try?</h2>
-          <a href="/" className={styles.ctaButton}>
+          <Link href="/" className={styles.ctaButton}>
             PLAY NOW
-          </a>
+          </Link>
         </div>
       </div>
 

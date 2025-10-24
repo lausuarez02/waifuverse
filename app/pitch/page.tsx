@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/8bit/button";
@@ -8,6 +9,7 @@ import styles from "./page.module.css";
 export default function PitchDeck() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const totalSlides = 10;
+  const videoRef = React.useRef<HTMLVideoElement>(null);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
@@ -16,6 +18,13 @@ export default function PitchDeck() {
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
   };
+
+  // Set video playback speed to 2x - run whenever slide changes
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 2.0;
+    }
+  }, [currentSlide]);
 
   const goToSlide = (index: number) => {
     setCurrentSlide(index);
@@ -46,21 +55,21 @@ export default function PitchDeck() {
 
           <div className={styles.whyGrid}>
             <div className={styles.whyCard}>
-              <img src="/corazon8bit.png" alt="Heart icon" className={styles.whyIconImg} />
+              <Image src="/corazon8bit.png" alt="Heart icon" width={80} height={80} className={styles.whyIconImg} />
               <p className={styles.whyText}>
                 Many players don&apos;t chase raw power—they seek bond and dream of making her real.
               </p>
             </div>
 
             <div className={styles.whyCard}>
-              <img src="/mapa8bit.png" alt="Map icon" className={styles.whyIconImg} />
+              <Image src="/mapa8bit.png" alt="Map icon" width={80} height={80} className={styles.whyIconImg} />
               <p className={styles.whyText}>
                 The IRL map creates regional scarcity and opens the door to our virtual→real narrative.
               </p>
             </div>
 
             <div className={styles.whyCard}>
-              <img src="/waifulvlup.png" alt="Waifu evolution icon" className={styles.whyIconImg} />
+              <Image src="/waifulvlup.png" alt="Waifu evolution icon" width={80} height={80} className={styles.whyIconImg} />
               <p className={styles.whyText}>
                 The visual evolution (pixel → illustration → photo) isn&apos;t just a mechanic; it&apos;s an emotional progression.
               </p>
@@ -86,7 +95,13 @@ export default function PitchDeck() {
           <div className={styles.splitLayout}>
             <div className={styles.videoPlaceholder}>
               <div className={styles.phoneMockup}>
-                <span className={styles.mockupLabel}>Video/Image</span>
+                <Image
+                  src="/pitch01.png"
+                  alt="Find her, charm her"
+                  width={300}
+                  height={650}
+                  className={styles.phoneMockupImage}
+                />
               </div>
             </div>
 
@@ -136,11 +151,20 @@ export default function PitchDeck() {
             <div className={styles.videoPlaceholder}>
               <div className={styles.phoneMockup}>
                 <video
+                  ref={videoRef}
                   className={styles.phoneVideo}
                   autoPlay
                   muted
+                  loop
                   playsInline
-                  key={currentSlide === 4 ? "playing" : "paused"}
+                  onLoadedMetadata={(e) => {
+                    const video = e.currentTarget;
+                    video.playbackRate = 2.0;
+                  }}
+                  onPlay={(e) => {
+                    const video = e.currentTarget;
+                    video.playbackRate = 2.0;
+                  }}
                 >
                   <source src="/videos/envolvevideo.mp4" type="video/mp4" />
                 </video>
@@ -324,9 +348,9 @@ export default function PitchDeck() {
       >
         <div className={styles.ctaContent}>
           <h2 className={styles.ctaTitle}>Want to try?</h2>
-          <a href="/" className={styles.ctaButton}>
+          <Link href="/" className={styles.ctaButton}>
             PLAY NOW
-          </a>
+          </Link>
         </div>
       </div>
 
