@@ -1,7 +1,6 @@
 ![WaifuVerse](./public/blue-icon.jpeg)
 
 # WaifuVerse
-
 A Pokemon GO-style NFT collection game built as a Farcaster Mini App. Capture waifus in the real world, mint them as NFTs on Base blockchain, and chat with your collection using AI.
 
 ## Features
